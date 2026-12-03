@@ -2,6 +2,10 @@
 
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+/* Tema köprüsü (intrafarma-tema): arayüz ve zemin renkleri CSS değişkenlerinden okunur (tema/tokens.css).
+   Değişken tanımlı değilse eski renk kullanılır. Organel/malzeme renkleri değiştirilmedi. */
+const TV=(n,d)=>{try{const v=getComputedStyle(document.documentElement).getPropertyValue(n).trim();return /^#[0-9a-f]{6}$/i.test(v)?v:d;}catch(e){return d;}};
+const TV3=(n,d)=>{const h=TV(n,d);return 'vec3('+[1,3,5].map(i=>(parseInt(h.substr(i,2),16)/255).toFixed(3)).join(',')+')';};
 
 const IF=window.IF, stage=document.getElementById('stage'), canvas=document.getElementById('gl');
 const OLAB=['c_hint'].map(k=>{const d=document.createElement('div');d.className='anno org'+(k==='c_hint'?' hint':'');d.setAttribute('aria-hidden','true');d.innerHTML='<i></i><s></s><span></span>';d.dataset.k=k;stage.appendChild(d);return d;});
@@ -47,11 +51,11 @@ const bgMat=new THREE.ShaderMaterial({
  vec3 pubCol(vec2 uv,vec2 px,float pl){
   float t=uTime*0.012;vec2 q=uv*vec2(uRes.x/uRes.y,1.0)*1.7;
   float n=fbm(q+vec2(t,-t*0.6)+fbm(q*1.3-t)*1.2);float m=fbm(q*0.7+vec2(-t*0.5,t)+3.1);
-  vec3 c=mix(vec3(0.07,0.23,0.40),vec3(0.09,0.44,0.48),smoothstep(0.22,0.62,m));
-  c=mix(c,vec3(0.26,0.66,0.53),smoothstep(0.40,0.74,n)*0.8);
-  c=mix(c,vec3(0.58,0.87,0.73),smoothstep(0.62,0.86,n)*0.42);
+  vec3 c=mix(${TV3('--wp--custom--hucre--zemin-1','#123B66')},${TV3('--wp--custom--hucre--zemin-2','#17707A')},smoothstep(0.22,0.62,m));
+  c=mix(c,${TV3('--wp--custom--hucre--zemin-3','#42A887')},smoothstep(0.40,0.74,n)*0.8);
+  c=mix(c,${TV3('--wp--custom--hucre--zemin-4','#94DEBA')},smoothstep(0.62,0.86,n)*0.42);
   float dc=distance(px,uCell)/uRes.y;
-  c=mix(c,vec3(0.55,0.86,0.80),smoothstep(0.55,0.04,dc)*0.16);
+  c=mix(c,${TV3('--wp--custom--hucre--hale','#8CDBCC')},smoothstep(0.55,0.04,dc)*0.16);
   c+=waves(uv,n,m,pl)*0.045*vec3(0.80,1.0,0.95);
   c+=pl*0.02;
   c*=1.0-0.28*smoothstep(0.45,0.95,distance(uv,vec2(0.5)));
@@ -59,7 +63,7 @@ const bgMat=new THREE.ShaderMaterial({
  vec3 proCol(vec2 uv,float pl){
   float f=fbm(uv*1.8+vec2(uTime*0.03,uTime*0.02));
   float g=fbm(uv*3.0-vec2(uTime*0.02,0.0)+f);
-  vec3 c1=vec3(0.91,0.96,0.97),c2=vec3(0.64,0.84,0.88),c3=vec3(0.12,0.50,0.58),c4=vec3(0.70,0.82,0.92);
+  vec3 c1=${TV3('--wp--preset--color--buz','#E8F5F7')},c2=vec3(0.64,0.84,0.88),c3=${TV3('--wp--preset--color--teal','#1F8094')},c4=vec3(0.70,0.82,0.92);
   float t=clamp((1.0-uv.y)*0.75+uv.x*0.45-0.15+(f-0.5)*0.35,0.0,1.0);
   vec3 c=mix(c1,c2,smoothstep(0.0,0.55,t));c=mix(c,c3,smoothstep(0.55,1.0,t));
   c=mix(c,c4,smoothstep(0.35,0.75,g)*0.35);
@@ -373,7 +377,7 @@ function cvTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.he
 const LOGO_IMG=new Image(),MARK_IMG=new Image();{const cs=getComputedStyle(document.documentElement),u=v=>(v.match(/url\(["']?([^"')]+)/)||[])[1]||'';LOGO_IMG.src=u(cs.getPropertyValue('--logo'));MARK_IMG.src=u(cs.getPropertyValue('--mark'));}
 const imgOk=i=>i.complete&&i.naturalWidth>0;
 const FD='"Schibsted Grotesk", Arial, sans-serif', FM='"IBM Plex Mono", Menlo, monospace';
-function gradFill(g,x0,y0,x1,y1){const gr=g.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,'#104068');gr.addColorStop(1,'#209098');return gr;}
+function gradFill(g,x0,y0,x1,y1){const gr=g.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,TV('--wp--custom--hucre--gecis-1','#104068'));gr.addColorStop(1,TV('--wp--custom--hucre--gecis-2','#209098'));return gr;}
 function buildSyringe(){
  const outer=new THREE.Group(),inner=new THREE.Group();outer.add(inner);
  const glass=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.04,transparent:true,opacity:.26,clearcoat:1,clearcoatRoughness:.03,ior:1.5,envMapIntensity:1.8,side:THREE.DoubleSide,depthWrite:false});
@@ -391,15 +395,15 @@ function buildSyringe(){
  const tip=new THREE.Mesh(new THREE.CylinderGeometry(.1,.24,.3,48),glassRim);tip.position.y=-1.65;tip.renderOrder=6;inner.add(tip);
  const capM=new THREE.MeshPhysicalMaterial({color:'#EEF1FA',roughness:.32,clearcoat:.6});
  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.17,.19,.95,48),capM);cap.position.y=-2.28;inner.add(cap);
- const band=new THREE.Mesh(new THREE.CylinderGeometry(.196,.196,.12,48),new THREE.MeshPhysicalMaterial({color:'#104068',roughness:.28,metalness:.2,clearcoat:1}));band.position.y=-1.9;inner.add(band);
+ const band=new THREE.Mesh(new THREE.CylinderGeometry(.196,.196,.12,48),new THREE.MeshPhysicalMaterial({color:TV('--wp--preset--color--ana','#104068'),roughness:.28,metalness:.2,clearcoat:1}));band.position.y=-1.9;inner.add(band);
  const lt=cvTex(1024,512,(g)=>{
   g.clearRect(0,0,1024,512);
   g.fillStyle='rgba(255,255,255,.97)';g.fillRect(20,0,460,512);
   g.fillStyle=gradFill(g,20,0,480,0);g.fillRect(20,440,460,72);g.fillRect(20,0,460,8);
   g.save();g.translate(250,250);g.rotate(-Math.PI/2);g.scale(.73,1);g.textAlign='center';g.textBaseline='middle';
-  g.fillStyle='#0E2235';g.font='800 100px '+FD;g.fillText('REGENFLEX',0,-62);
+  g.fillStyle=TV('--wp--preset--color--metin','#0E2235');g.font='800 100px '+FD;g.fillText('REGENFLEX',0,-62);
   g.fillStyle=gradFill(g,-200,0,200,0);g.font='700 70px '+FD;g.fillText('32 mg',0,32);
-  if(imgOk(LOGO_IMG))g.drawImage(LOGO_IMG,-100,92,200,48.5);g.fillStyle='#46596B';g.font='500 20px '+FM;g.fillText('TEMSİLİ ETİKET',0,166);
+  if(imgOk(LOGO_IMG))g.drawImage(LOGO_IMG,-100,92,200,48.5);g.fillStyle=TV('--wp--preset--color--ikincil','#46596B');g.font='500 20px '+FM;g.fillText('TEMSİLİ ETİKET',0,166);
   g.restore();
   g.fillStyle='rgba(16,22,46,.6)';for(let i=0;i<=10;i++){g.fillRect(500,50+i*38,i%5===0?90:50,4);}
  });
@@ -413,11 +417,11 @@ function buildBox(){
   const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#FFFFFF');bg.addColorStop(1,'#E3F1F3');g.fillStyle=bg;g.fillRect(0,0,w,h);
   const rg=g.createRadialGradient(440,330,10,440,330,210);rg.addColorStop(0,'rgba(32,144,152,.45)');rg.addColorStop(.7,'rgba(16,64,104,.12)');rg.addColorStop(1,'rgba(16,64,104,0)');g.fillStyle=rg;g.beginPath();g.arc(440,330,210,0,7);g.fill();
   g.strokeStyle='rgba(16,64,104,.3)';g.lineWidth=2;g.beginPath();g.arc(440,330,160,0,7);g.stroke();if(imgOk(MARK_IMG))g.drawImage(MARK_IMG,402,259,76,142.7);
-  if(imgOk(LOGO_IMG))g.drawImage(LOGO_IMG,52,58,236,57.3);else{g.fillStyle='#104068';g.font='700 34px '+FD;g.fillText('intrafarma',56,96);}g.fillStyle='#0E2235';
+  if(imgOk(LOGO_IMG))g.drawImage(LOGO_IMG,52,58,236,57.3);else{g.fillStyle=TV('--wp--preset--color--ana','#104068');g.font='700 34px '+FD;g.fillText('intrafarma',56,96);}g.fillStyle=TV('--wp--preset--color--metin','#0E2235');
   g.font='800 104px '+FD;g.fillText('Regenflex',50,590);
   g.fillStyle=gradFill(g,50,0,360,0);g.font='700 84px '+FD;g.fillText('32 mg',52,685);
   g.fillStyle='rgba(16,22,46,.2)';g.fillRect(56,730,488,2);
-  g.fillStyle='#4A5372';g.font='500 24px '+FM;g.fillText('Temsili ambalaj',56,780);g.fillText('Representative pack',56,814);
+  g.fillStyle=TV('--wp--preset--color--ikincil','#4A5372');g.font='500 24px '+FM;g.fillText('Temsili ambalaj',56,780);g.fillText('Representative pack',56,814);
   g.fillStyle=gradFill(g,0,0,w,0);g.fillRect(0,880,w,120);
   g.fillStyle='#FFFFFF';g.font='500 22px '+FM;g.fillText('SAĞLIK ÇALIŞANLARI İÇİN',56,950);
  });

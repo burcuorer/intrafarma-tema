@@ -1,0 +1,47 @@
+/* =====================================================================
+   hucre.html köprüsü
+   Eski uygulamanın (assets/app.css) renk değişkenlerini yeni paletle eşler
+   ve hücre bölümü dışındaki her şeyi gizler. Eski CSS'e dokunulmaz.
+   ===================================================================== */
+
+/* 1) Eski değişken → yeni değişken (data-theme="light" köprü betiğiyle sabitlenir) */
+:root,:root[data-theme="light"]{
+  --page:var(--wp--preset--color--beyaz);
+  --page-fg:var(--wp--preset--color--metin);
+  --page-muted:var(--wp--preset--color--ikincil);
+  --page-line:var(--wp--custom--renk--cizgi);
+  --page-card:var(--wp--preset--color--beyaz);
+  --page-acc:var(--wp--preset--color--ana);
+  --pearl:var(--wp--preset--color--beyaz);
+  --ink:var(--wp--preset--color--metin);
+  --ink-2:var(--wp--preset--color--ikincil);
+  --cobalt:var(--wp--preset--color--ana);
+  --navy:var(--wp--preset--color--ana);
+  --iris:var(--wp--preset--color--teal);
+  --teal:var(--wp--preset--color--teal);
+  --hdr-bg:var(--wp--preset--color--derin);
+  --hdr-ac:var(--wp--custom--renk--derin-vurgu);
+  /* koyu bant → açık bant (buz) */
+  --bg-dark:linear-gradient(180deg,var(--wp--preset--color--buz) 0%,var(--wp--preset--color--beyaz) 100%);
+  color-scheme:light;
+}
+
+/* 2) Hücre bölümü dışındakiler gizli */
+html body .site-top,html body .site-foot,html body .prog,html body .view,
+html body #vHome>:not(#hucre),html body .ck,html body #ck,html body .mb-nav{display:none!important}
+html,body{background:transparent!important}
+html body #site,html body #top{padding-top:0!important;margin-top:0!important}
+
+/* 3) Açık bant: koyu bant için yazılmış beyaz başlıklar koyu metne döner */
+html body .band.dark{color:var(--wp--preset--color--metin)}
+html body .band.dark .hs-h h2{color:var(--wp--preset--color--metin)}
+html body .band.dark .hs-h h2 em{color:var(--wp--preset--color--ana)}
+html body .band.dark .eyebrow{color:var(--wp--preset--color--ana)}
+html body .band.dark .hs-h p:not(.eyebrow){color:var(--wp--preset--color--ikincil)}
+html body .band.dark .stage{box-shadow:var(--wp--preset--shadow--yuksek);border-color:var(--wp--custom--renk--cizgi)}
+
+/* Genel sahnedeki yazılar açık zeminde okunur olsun */
+html body #pub .pub-hero .eyebrow{color:var(--wp--preset--color--ana)}
+html body #pub .pub-hero .big,html body #pub .pub-hero .lede,html body #pub .stats,html body #pub .stats b{color:var(--wp--preset--color--metin);text-shadow:none}
+html body #pub .stats span{color:var(--wp--preset--color--ikincil)}
+html body .ocs .oc-c,html body .oc-tabs{color:var(--wp--preset--color--metin)}

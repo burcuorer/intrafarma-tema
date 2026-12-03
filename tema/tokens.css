@@ -1,0 +1,98 @@
+/* =====================================================================
+   Intrafarma · açık tema · tasarım değişkenleri
+   ---------------------------------------------------------------------
+   Adlar WordPress theme.json'ın ürettiği adlarla aynıdır:
+     settings.color.palette[]          → --wp--preset--color--<slug>
+     settings.typography.fontFamilies  → --wp--preset--font-family--<slug>
+     settings.typography.fontSizes     → --wp--preset--font-size--<slug>
+     settings.spacing.spacingSizes     → --wp--preset--spacing--<slug>
+     settings.shadow.presets           → --wp--preset--shadow--<slug>
+     settings.custom.*                 → --wp--custom--<yol>
+   Taşırken bu dosyadaki değerler theme.json.taslak'a bire bir kopyalanır;
+   WordPress aynı değişkenleri kendisi üretir, bu dosya kaldırılır.
+   Sayfalarda doğrudan renk kodu yazılmaz; yalnız bu değişkenler kullanılır.
+   ===================================================================== */
+:root{
+  /* ---- Renk paleti (theme.json → settings.color.palette) ---- */
+  --wp--preset--color--ana:#1E5AA8;      /* ana marka mavisi: bağlantı, birincil düğme, vurgu */
+  --wp--preset--color--acik:#2468C2;     /* açık mavi: üzerine gelme, etkin durum */
+  --wp--preset--color--derin:#12365F;    /* derin lacivert: YALNIZ üst menü ve footer zemini */
+  --wp--preset--color--teal:#1C9AA0;     /* teal: ikincil vurgu, ikon, ince çizgi; küçük metinde kullanılmaz */
+  --wp--preset--color--buz:#EAF2FB;      /* buz: açık bant zemini, kart zemini */
+  --wp--preset--color--notr:#F7F4EF;     /* sıcak nötr: sayfa zemini alternatifi, görsel yer tutucu */
+  --wp--preset--color--metin:#1A2B3C;    /* ana metin */
+  --wp--preset--color--ikincil:#5B6B7A;  /* ikincil metin, açıklama */
+  --wp--preset--color--beyaz:#FFFFFF;
+
+  /* ---- Türetilmiş yüzey ve çizgi değerleri (theme.json → settings.custom.renk) ---- */
+  --wp--custom--renk--cizgi:rgba(26,43,60,.12);
+  --wp--custom--renk--cizgi-guclu:rgba(26,43,60,.22);
+  --wp--custom--renk--ana-zemin:rgba(30,90,168,.08);     /* ana rengin çok açık hâli: seçili çip, odak halkası zemini */
+  --wp--custom--renk--teal-zemin:rgba(28,154,160,.10);
+  --wp--custom--renk--derin-metin:#FFFFFF;               /* derin zemin üstündeki metin */
+  --wp--custom--renk--derin-ikincil:rgba(255,255,255,.74);
+  --wp--custom--renk--derin-cizgi:rgba(255,255,255,.14);
+  --wp--custom--renk--derin-vurgu:#8FD3D6;               /* derin zeminde teal karşılığı (kontrast için açıltılmış) */
+  --wp--custom--renk--odak:#2468C2;
+
+  /* ---- Hücre sahnesi zemini (cell.js okur; açık ton) ---- */
+  --wp--custom--hucre--zemin-1:#EAF2FB;   /* taban: buz */
+  --wp--custom--hucre--zemin-2:#D3E8EE;   /* buz→teal arası */
+  --wp--custom--hucre--zemin-3:#A9D8DA;   /* teal'in açık tonu */
+  --wp--custom--hucre--zemin-4:#FFFFFF;   /* ışık */
+  --wp--custom--hucre--hale:#CFE9EC;      /* hücre çevresi parıltı */
+  --wp--custom--hucre--gecis-1:#1E5AA8;   /* tuval geçişi başı (ana) */
+  --wp--custom--hucre--gecis-2:#1C9AA0;   /* tuval geçişi sonu (teal) */
+
+  /* ---- Yazı tipleri (theme.json → settings.typography.fontFamilies) ---- */
+  --wp--preset--font-family--baslik:"Schibsted Grotesk","IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --wp--preset--font-family--govde:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --wp--preset--font-family--arapca:"IBM Plex Sans Arabic","IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --wp--preset--font-family--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+
+  /* ---- Yazı ölçeği (theme.json → settings.typography.fontSizes; akışkan) ---- */
+  --wp--preset--font-size--kucuk:0.8125rem;                          /* 13 px: etiket, dipnot */
+  --wp--preset--font-size--normal:1rem;                              /* 16 px: gövde */
+  --wp--preset--font-size--orta:1.125rem;                            /* 18 px: giriş paragrafı */
+  --wp--preset--font-size--buyuk:clamp(1.25rem,1.1rem + .6vw,1.5rem);      /* kart başlığı, h3 */
+  --wp--preset--font-size--x-buyuk:clamp(1.625rem,1.3rem + 1.4vw,2.25rem); /* bölüm başlığı, h2 */
+  --wp--preset--font-size--xx-buyuk:clamp(2.125rem,1.5rem + 2.8vw,3.5rem); /* sayfa başlığı, h1 */
+
+  /* ---- Satır yüksekliği ve harf aralığı (theme.json → settings.custom.yazi) ---- */
+  --wp--custom--yazi--satir-govde:1.6;
+  --wp--custom--yazi--satir-baslik:1.12;
+  --wp--custom--yazi--harf-baslik:-0.015em;
+  --wp--custom--yazi--harf-etiket:0.08em;
+
+  /* ---- Boşluk ölçeği (theme.json → settings.spacing.spacingSizes) ---- */
+  --wp--preset--spacing--10:0.25rem;
+  --wp--preset--spacing--20:0.5rem;
+  --wp--preset--spacing--30:0.75rem;
+  --wp--preset--spacing--40:1rem;
+  --wp--preset--spacing--50:1.5rem;
+  --wp--preset--spacing--60:2rem;
+  --wp--preset--spacing--70:clamp(2.5rem,2rem + 2vw,3.5rem);
+  --wp--preset--spacing--80:clamp(3.5rem,2.5rem + 4vw,6rem);
+
+  /* ---- Yerleşim (theme.json → settings.layout) ---- */
+  --wp--style--global--content-size:46rem;   /* okuma genişliği */
+  --wp--style--global--wide-size:76rem;      /* geniş içerik */
+  --wp--custom--yerlesim--kenar:clamp(1rem,.5rem + 2.5vw,2.5rem); /* yan boşluk; telefonda 16 px */
+  --wp--custom--yerlesim--ust-menu:4.5rem;
+
+  /* ---- Köşe yuvarlaklığı (theme.json → settings.custom.kose) ---- */
+  --wp--custom--kose--kucuk:6px;
+  --wp--custom--kose--orta:12px;
+  --wp--custom--kose--buyuk:20px;
+  --wp--custom--kose--tam:999px;
+
+  /* ---- Gölgeler (theme.json → settings.shadow.presets) ---- */
+  --wp--preset--shadow--hafif:0 1px 2px rgba(26,43,60,.06),0 2px 8px rgba(26,43,60,.05);
+  --wp--preset--shadow--orta:0 2px 6px rgba(26,43,60,.06),0 12px 28px rgba(26,43,60,.08);
+  --wp--preset--shadow--yuksek:0 8px 24px rgba(26,43,60,.10),0 28px 64px rgba(26,43,60,.12);
+
+  /* ---- Hareket (theme.json → settings.custom.hareket) ---- */
+  --wp--custom--hareket--kisa:150ms;
+  --wp--custom--hareket--orta:280ms;
+  --wp--custom--hareket--egri:cubic-bezier(.2,.7,.2,1);
+}
