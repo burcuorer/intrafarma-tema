@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr" data-sayfa="urunler">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ürünler · Intrafarma</title>
+<link rel="icon" type="image/png" href="tema/logo.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="tema/tokens.css">
+<link rel="stylesheet" href="tema/tema.css">
+</head>
+<body>
+<header id="ust"></header>
+
+<main id="icerik">
+  <section class="sayfa-bas">
+    <div class="kap">
+      <ol class="yol"><li><a href="index.html" data-t="ana_sayfa"></a></li><li data-t="nav_urunler"></li></ol>
+      <div class="bolum-bas" style="margin:0">
+        <div><h1 data-t="urunler_h"></h1><p data-t="urunler_p"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum bolum--sik">
+    <div class="kap">
+      <form class="suzgec" id="suzgec" role="search" onsubmit="return false">
+        <label class="alan" id="araAlan"><span class="gizli-etiket" data-t="ara"></span><input type="search" id="q" autocomplete="off" data-tp="ara"></label>
+        <label class="alan"><span class="gizli-etiket" data-t="eksen_h"></span><select id="grup"></select></label>
+        <label class="alan"><span class="gizli-etiket" data-t="nav_brans"></span><select id="brans"></select></label>
+      </form>
+      <div class="cipler" id="grupCip" style="margin-block-end:var(--wp--preset--spacing--50)"></div>
+      <div class="sonuc-satir"><span id="sonuc" role="status" aria-live="polite"></span><button type="button" class="metin-dugme" id="temizle" data-t="temizle" hidden></button></div>
+      <div class="izgara" id="liste" style="--kart-en:14.5rem"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="alt"></footer>
+
+<script src="tema/veri.js"></script>
+<script src="tema/i18n.js"></script>
+<script src="tema/sayfa.js"></script>
+<script>
+(function(){
+var S=window.IFS,t=S.t,esc=S.esc,$=function(i){return document.getElementById(i);};
+document.getElementById('araAlan').insertAdjacentHTML('afterbegin',S.ik.ara);
+var u=new URLSearchParams(location.search);
+var D={q:u.get('q')||'',grup:S.eksenSlug.indexOf(u.get('grup')),brans:S.bransSlug.indexOf(u.get('brans'))};
+$('q').value=D.q;
+
+function secenek(){
+  var g='<option value="-1">'+esc(t('tum_gruplar'))+'</option>';
+  for(var a=0;a<S.eksenSayisi;a++)g+='<option value="'+a+'">'+esc(S.eksenAd(a))+'</option>';
+  $('grup').innerHTML=g;$('grup').value=D.grup;
+  var b='<option value="-1">'+esc(t('tum_branslar'))+'</option>';
+  for(var i=0;i<S.bransSayisi;i++)b+='<option value="'+i+'">'+esc(S.bransAd(i))+'</option>';
+  $('brans').innerHTML=b;$('brans').value=D.brans;
+  var c='<button type="button" class="cip" data-g="-1" aria-pressed="'+(D.grup<0)+'">'+esc(t('tum_gruplar'))+'</button>';
+  for(var x=0;x<S.eksenSayisi;x++)c+='<button type="button" class="cip" data-g="'+x+'" aria-pressed="'+(D.grup===x)+'">'+esc(S.eksenAd(x))+'</button>';
+  $('grupCip').innerHTML=c;
+}
+function norm(s){return String(s).toLocaleLowerCase(S.dil()==='tr'?'tr':undefined);}
+function listele(){
+  var q=norm(D.q.trim());
+  var L=S.urunler.filter(function(p){
+    return (D.grup<0||S.urunGrupta(p,D.grup))&&(D.brans<0||p.ca.indexOf(D.brans)>=0)&&(!q||norm(p.ad).indexOf(q)>=0||norm(S.eksenAd(p.a)).indexOf(q)>=0);
+  });
+  $('liste').innerHTML=L.map(S.urunKart).join('');
+  if(!L.length)$('liste').innerHTML='<p class="sonuc-yok" style="grid-column:1/-1">'+esc(t('sonuc_yok'))+'</p>';
+  $('sonuc').textContent=t('sonuc',{n:L.length});
+  $('temizle').hidden=!(D.q||D.grup>=0||D.brans>=0);
+  document.querySelectorAll('#grupCip .cip').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.g===D.grup));});
+  var n=new URL(location.href);
+  [['q',D.q],['grup',D.grup>=0?S.eksenSlug[D.grup]:''],['brans',D.brans>=0?S.bransSlug[D.brans]:'']].forEach(function(k){if(k[1])n.searchParams.set(k[0],k[1]);else n.searchParams.delete(k[0]);});
+  history.replaceState(null,'',n);
+}
+$('q').addEventListener('input',function(e){D.q=e.target.value;listele();});
+$('grup').addEventListener('change',function(e){D.grup=+e.target.value;listele();});
+$('brans').addEventListener('change',function(e){D.brans=+e.target.value;listele();});
+$('grupCip').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;D.grup=+b.dataset.g;$('grup').value=D.grup;listele();});
+$('temizle').addEventListener('click',function(){D={q:'',grup:-1,brans:-1};$('q').value='';secenek();listele();});
+secenek();listele();
+document.addEventListener('if:dil',function(){secenek();listele();});
+})();
+</script>
+</body>
+</html>

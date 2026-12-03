@@ -45,3 +45,5 @@ html body #pub .pub-hero .eyebrow{color:var(--wp--preset--color--ana)}
 html body #pub .pub-hero .big,html body #pub .pub-hero .lede,html body #pub .stats,html body #pub .stats b{color:var(--wp--preset--color--metin);text-shadow:none}
 html body #pub .stats span{color:var(--wp--preset--color--ikincil)}
 html body .ocs .oc-c,html body .oc-tabs{color:var(--wp--preset--color--metin)}
+/* Hücre ipucu düğmesi koyu bant için beyazdı; açık bantta metin rengine döner */
+html body .band.dark .cell-tip,html body .band.dark .cell-tip span{color:var(--wp--preset--color--ikincil)}

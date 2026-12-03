@@ -1,0 +1,284 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "custom": false,
+      "customGradient": false,
+      "palette": [
+        {
+          "slug": "ana",
+          "name": "Ana mavi",
+          "color": "#1E5AA8"
+        },
+        {
+          "slug": "acik",
+          "name": "Açık mavi",
+          "color": "#2468C2"
+        },
+        {
+          "slug": "derin",
+          "name": "Derin lacivert",
+          "color": "#12365F"
+        },
+        {
+          "slug": "teal",
+          "name": "Teal",
+          "color": "#1C9AA0"
+        },
+        {
+          "slug": "buz",
+          "name": "Buz",
+          "color": "#EAF2FB"
+        },
+        {
+          "slug": "notr",
+          "name": "Sıcak nötr",
+          "color": "#F7F4EF"
+        },
+        {
+          "slug": "metin",
+          "name": "Metin",
+          "color": "#1A2B3C"
+        },
+        {
+          "slug": "ikincil",
+          "name": "İkincil metin",
+          "color": "#5B6B7A"
+        },
+        {
+          "slug": "beyaz",
+          "name": "Beyaz",
+          "color": "#FFFFFF"
+        }
+      ]
+    },
+    "typography": {
+      "defaultFontSizes": false,
+      "customFontSize": false,
+      "fluid": false,
+      "fontFamilies": [
+        {
+          "slug": "baslik",
+          "name": "Başlık",
+          "fontFamily": "\"Schibsted Grotesk\",\"IBM Plex Sans\",ui-sans-serif,system-ui,sans-serif"
+        },
+        {
+          "slug": "govde",
+          "name": "Gövde",
+          "fontFamily": "\"IBM Plex Sans\",ui-sans-serif,system-ui,sans-serif"
+        },
+        {
+          "slug": "arapca",
+          "name": "Arapça",
+          "fontFamily": "\"IBM Plex Sans Arabic\",\"IBM Plex Sans\",ui-sans-serif,system-ui,sans-serif"
+        },
+        {
+          "slug": "mono",
+          "name": "Mono",
+          "fontFamily": "\"IBM Plex Mono\",ui-monospace,Menlo,Consolas,monospace"
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "kucuk",
+          "name": "Küçük",
+          "size": "0.8125rem"
+        },
+        {
+          "slug": "normal",
+          "name": "Normal",
+          "size": "1rem"
+        },
+        {
+          "slug": "orta",
+          "name": "Orta",
+          "size": "1.125rem"
+        },
+        {
+          "slug": "buyuk",
+          "name": "Büyük",
+          "size": "clamp(1.25rem,1.1rem + .6vw,1.5rem)"
+        },
+        {
+          "slug": "x-buyuk",
+          "name": "Çok büyük",
+          "size": "clamp(1.625rem,1.3rem + 1.4vw,2.25rem)"
+        },
+        {
+          "slug": "xx-buyuk",
+          "name": "En büyük",
+          "size": "clamp(2.125rem,1.5rem + 2.8vw,3.5rem)"
+        }
+      ]
+    },
+    "spacing": {
+      "defaultSpacingSizes": false,
+      "units": [
+        "px",
+        "rem",
+        "%",
+        "vw"
+      ],
+      "spacingSizes": [
+        {
+          "slug": "10",
+          "name": "10",
+          "size": "0.25rem"
+        },
+        {
+          "slug": "20",
+          "name": "20",
+          "size": "0.5rem"
+        },
+        {
+          "slug": "30",
+          "name": "30",
+          "size": "0.75rem"
+        },
+        {
+          "slug": "40",
+          "name": "40",
+          "size": "1rem"
+        },
+        {
+          "slug": "50",
+          "name": "50",
+          "size": "1.5rem"
+        },
+        {
+          "slug": "60",
+          "name": "60",
+          "size": "2rem"
+        },
+        {
+          "slug": "70",
+          "name": "70",
+          "size": "clamp(2.5rem,2rem + 2vw,3.5rem)"
+        },
+        {
+          "slug": "80",
+          "name": "80",
+          "size": "clamp(3.5rem,2.5rem + 4vw,6rem)"
+        }
+      ]
+    },
+    "shadow": {
+      "defaultPresets": false,
+      "presets": [
+        {
+          "slug": "hafif",
+          "name": "Hafif",
+          "shadow": "0 1px 2px rgba(26,43,60,.06),0 2px 8px rgba(26,43,60,.05)"
+        },
+        {
+          "slug": "orta",
+          "name": "Orta",
+          "shadow": "0 2px 6px rgba(26,43,60,.06),0 12px 28px rgba(26,43,60,.08)"
+        },
+        {
+          "slug": "yuksek",
+          "name": "Yüksek",
+          "shadow": "0 8px 24px rgba(26,43,60,.10),0 28px 64px rgba(26,43,60,.12)"
+        }
+      ]
+    },
+    "layout": {
+      "contentSize": "46rem",
+      "wideSize": "76rem"
+    },
+    "custom": {
+      "renk": {
+        "cizgi": "rgba(26,43,60,.12)",
+        "cizgi-guclu": "rgba(26,43,60,.22)",
+        "ana-zemin": "rgba(30,90,168,.08)",
+        "teal-zemin": "rgba(28,154,160,.10)",
+        "derin-metin": "#FFFFFF",
+        "derin-ikincil": "rgba(255,255,255,.74)",
+        "derin-cizgi": "rgba(255,255,255,.14)",
+        "derin-vurgu": "#8FD3D6",
+        "odak": "#2468C2"
+      },
+      "hucre": {
+        "zemin-1": "#EAF2FB",
+        "zemin-2": "#D3E8EE",
+        "zemin-3": "#A9D8DA",
+        "zemin-4": "#FFFFFF",
+        "hale": "#CFE9EC",
+        "gecis-1": "#1E5AA8",
+        "gecis-2": "#1C9AA0"
+      },
+      "yazi": {
+        "satir-govde": "1.6",
+        "satir-baslik": "1.12",
+        "harf-baslik": "-0.015em",
+        "harf-etiket": "0.08em"
+      },
+      "yerlesim": {
+        "kenar": "clamp(1rem,.5rem + 2.5vw,2.5rem)",
+        "ust-menu": "4.5rem"
+      },
+      "kose": {
+        "kucuk": "6px",
+        "orta": "12px",
+        "buyuk": "20px",
+        "tam": "999px"
+      },
+      "hareket": {
+        "kisa": "150ms",
+        "orta": "280ms",
+        "egri": "cubic-bezier(.2,.7,.2,1)"
+      }
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--beyaz)",
+      "text": "var(--wp--preset--color--metin)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--govde)",
+      "fontSize": "var(--wp--preset--font-size--normal)",
+      "lineHeight": "var(--wp--custom--yazi--satir-govde)"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontFamily": "var(--wp--preset--font-family--baslik)",
+          "lineHeight": "var(--wp--custom--yazi--satir-baslik)",
+          "letterSpacing": "var(--wp--custom--yazi--harf-baslik)"
+        },
+        "color": {
+          "text": "var(--wp--preset--color--metin)"
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var(--wp--preset--color--ana)"
+        },
+        ":hover": {
+          "color": {
+            "text": "var(--wp--preset--color--acik)"
+          }
+        }
+      },
+      "button": {
+        "color": {
+          "background": "var(--wp--preset--color--ana)",
+          "text": "var(--wp--preset--color--beyaz)"
+        },
+        "border": {
+          "radius": "var(--wp--custom--kose--tam)"
+        },
+        ":hover": {
+          "color": {
+            "background": "var(--wp--preset--color--acik)"
+          }
+        }
+      }
+    }
+  }
+}

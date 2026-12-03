@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr" data-sayfa="brans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Branşlar · Intrafarma</title>
+<link rel="icon" type="image/png" href="tema/logo.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="tema/tokens.css">
+<link rel="stylesheet" href="tema/tema.css">
+</head>
+<body>
+<header id="ust"></header>
+
+<main id="icerik">
+  <!-- Sayfa başı: başlık solda, branş görseli sağda (perde yok) -->
+  <section class="sayfa-bas">
+    <div class="kap yan-yana">
+      <div class="metin">
+        <ol class="yol"><li><a href="index.html" data-t="ana_sayfa"></a></li><li><a href="brans.html" data-t="nav_brans"></a></li><li id="yolBrans"></li></ol>
+        <p class="etiket" data-t="brans_sayfa_h"></p>
+        <h1 id="bransBaslik"></h1>
+        <p class="giris" id="bransGiris"></p>
+      </div>
+      <div id="bransGorsel"></div>
+    </div>
+  </section>
+
+  <section class="bolum bolum--sik">
+    <div class="kap brans-duzen">
+      <nav data-ta="nav_brans"><ul class="brans-liste" id="bransListe"></ul></nav>
+      <div>
+        <div id="gruplar"></div>
+        <div class="cagri">
+          <div><h3 data-t="uzmana_sor"></h3><p data-t="uzmana_sor_p"></p></div>
+          <a class="dugme" href="#iletisim"><span data-t="iletisime_gec"></span><span class="ok" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="alt"></footer>
+
+<script src="tema/veri.js"></script>
+<script src="tema/i18n.js"></script>
+<script src="tema/sayfa.js"></script>
+<script>
+(function(){
+var S=window.IFS,t=S.t,esc=S.esc;
+function secili(){var b=new URLSearchParams(location.search).get('b');var i=S.bransSlug.indexOf(b);return i<0?0:i;}
+function ciz(){
+  var b=secili(),ad=S.bransAd(b);
+  document.title=ad+' · Intrafarma';
+  document.getElementById('bransBaslik').textContent=ad;
+  document.getElementById('yolBrans').textContent=ad;
+  document.getElementById('bransGiris').textContent=t('brans_secili_p',{b:ad});
+  document.getElementById('bransGorsel').innerHTML=S.yerTutucu('','16/10');
+  var L='';
+  for(var i=0;i<S.bransSayisi;i++){
+    var n=S.urunler.filter(function(p){return p.ca.indexOf(i)>=0;}).length;
+    L+='<li><a href="brans.html?b='+S.bransSlug[i]+'"'+(i===b?' aria-current="page"':'')+'><span>'+esc(S.bransAd(i))+'</span><small>'+n+'</small></a></li>';
+  }
+  document.getElementById('bransListe').innerHTML=L;
+  var urun=S.urunler.filter(function(p){return p.ca.indexOf(b)>=0;}),G='';
+  for(var a=0;a<S.eksenSayisi;a++){
+    var u=urun.filter(function(p){return p.a===a;});
+    if(!u.length)continue;
+    G+='<div class="grup-blok"><h3>'+esc(S.eksenAd(a))+' <small>'+esc(t('urun_sayisi',{n:u.length}))+'</small></h3>'+
+       '<div class="izgara" style="--kart-en:13.5rem">'+u.map(S.urunKart).join('')+'</div></div>';
+  }
+  document.getElementById('gruplar').innerHTML=G||'<p class="sonuc-yok">'+esc(t('sonuc_yok'))+'</p>';
+}
+ciz();document.addEventListener('if:dil',ciz);
+})();
+</script>
+</body>
+</html>

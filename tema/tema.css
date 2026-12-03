@@ -1,0 +1,237 @@
+/* =====================================================================
+   Intrafarma · açık tema · bileşenler
+   Kurallar:
+   - Renk kodu yazılmaz; yalnız tema/tokens.css değişkenleri.
+   - Yön için mantıksal özellikler (margin-inline, inset-inline, text-align:start)
+     → Arapça (dir="rtl") yerleşimi kendiliğinden döner.
+   - Derin lacivert (--wp--preset--color--derin) YALNIZ .ust-menu ve .alt-bilgi içinde.
+   - Fotoğrafların üstüne perde/karartma konmaz; metin fotoğrafın yanında durur.
+   ===================================================================== */
+
+/* ---- Taban ---- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--wp--preset--color--beyaz);color:var(--wp--preset--color--metin);
+  font-family:var(--wp--preset--font-family--govde);font-size:var(--wp--preset--font-size--normal);
+  line-height:var(--wp--custom--yazi--satir-govde);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+:lang(ar) body,:lang(ar) h1,:lang(ar) h2,:lang(ar) h3,:lang(ar) h4{font-family:var(--wp--preset--font-family--arapca);letter-spacing:0}
+h1,h2,h3,h4{font-family:var(--wp--preset--font-family--baslik);line-height:var(--wp--custom--yazi--satir-baslik);letter-spacing:var(--wp--custom--yazi--harf-baslik);margin:0;font-weight:700;color:var(--wp--preset--color--metin)}
+h1{font-size:var(--wp--preset--font-size--xx-buyuk)}
+h2{font-size:var(--wp--preset--font-size--x-buyuk)}
+h3{font-size:var(--wp--preset--font-size--buyuk);font-weight:600}
+p{margin:0}
+a{color:var(--wp--preset--color--ana);text-underline-offset:.2em}
+a:hover{color:var(--wp--preset--color--acik)}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--wp--custom--renk--odak);outline-offset:3px;border-radius:var(--wp--custom--kose--kucuk)}
+.gizli-etiket{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.atla{position:absolute;inset-inline-start:var(--wp--preset--spacing--40);top:-100px;z-index:200;background:var(--wp--preset--color--beyaz);padding:var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);border-radius:var(--wp--custom--kose--kucuk)}
+.atla:focus{top:var(--wp--preset--spacing--20)}
+
+/* ---- Yerleşim ---- */
+.kap{width:100%;max-width:calc(var(--wp--style--global--wide-size) + 2*var(--wp--custom--yerlesim--kenar));margin-inline:auto;padding-inline:var(--wp--custom--yerlesim--kenar)}
+.kap--dar{max-width:calc(var(--wp--style--global--content-size) + 2*var(--wp--custom--yerlesim--kenar))}
+.bolum{padding-block:var(--wp--preset--spacing--80)}
+.bolum--sik{padding-block:var(--wp--preset--spacing--70)}
+.bant-buz{background:var(--wp--preset--color--buz)}
+.bant-notr{background:var(--wp--preset--color--notr)}
+.bolum-bas{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--wp--preset--spacing--40) var(--wp--preset--spacing--60);margin-block-end:var(--wp--preset--spacing--60)}
+.bolum-bas>div{max-width:var(--wp--style--global--content-size)}
+.bolum-bas h2+p,.bolum-bas h1+p{margin-block-start:var(--wp--preset--spacing--30);color:var(--wp--preset--color--ikincil);font-size:var(--wp--preset--font-size--orta)}
+
+/* ---- Küçük etiket (eyebrow) ---- */
+.etiket{display:inline-flex;align-items:center;gap:var(--wp--preset--spacing--20);font-size:var(--wp--preset--font-size--kucuk);font-weight:600;letter-spacing:var(--wp--custom--yazi--harf-etiket);text-transform:uppercase;color:var(--wp--preset--color--ana);margin-block-end:var(--wp--preset--spacing--30)}
+:lang(ar) .etiket{letter-spacing:0;text-transform:none}
+.etiket::before{content:"";inline-size:18px;block-size:2px;background:var(--wp--preset--color--teal);border-radius:2px}
+.giris{font-size:var(--wp--preset--font-size--orta);color:var(--wp--preset--color--ikincil);max-width:38rem}
+
+/* ---- Düğmeler ---- */
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:var(--wp--preset--spacing--20);min-height:48px;padding:0 var(--wp--preset--spacing--50);border-radius:var(--wp--custom--kose--tam);border:1.5px solid var(--wp--preset--color--ana);background:var(--wp--preset--color--ana);color:var(--wp--preset--color--beyaz);font:600 var(--wp--preset--font-size--normal)/1 var(--wp--preset--font-family--govde);text-decoration:none;cursor:pointer;transition:background var(--wp--custom--hareket--kisa),border-color var(--wp--custom--hareket--kisa),color var(--wp--custom--hareket--kisa)}
+:lang(ar) .dugme{font-family:var(--wp--preset--font-family--arapca)}
+.dugme:hover{background:var(--wp--preset--color--acik);border-color:var(--wp--preset--color--acik);color:var(--wp--preset--color--beyaz)}
+.dugme--ikincil{background:transparent;color:var(--wp--preset--color--ana)}
+.dugme--ikincil:hover{background:var(--wp--custom--renk--ana-zemin);color:var(--wp--preset--color--ana)}
+.dugme--kucuk{min-height:38px;padding:0 var(--wp--preset--spacing--40);font-size:var(--wp--preset--font-size--kucuk)}
+.dugme[disabled]{opacity:.5;cursor:not-allowed}
+.ok{display:inline-block;transition:transform var(--wp--custom--hareket--kisa)}
+[dir="rtl"] .ok{transform:scaleX(-1)}
+a:hover .ok,button:hover .ok{transform:translateX(3px)}
+[dir="rtl"] a:hover .ok,[dir="rtl"] button:hover .ok{transform:scaleX(-1) translateX(3px)}
+.bag{font-weight:600;text-decoration:none;display:inline-flex;gap:var(--wp--preset--spacing--20);align-items:center}
+
+/* ---- Taslak şeridi ---- */
+.taslak{background:var(--wp--preset--color--notr);color:var(--wp--preset--color--ikincil);font-size:var(--wp--preset--font-size--kucuk);text-align:center;padding:6px var(--wp--custom--yerlesim--kenar)}
+
+/* ---- Üst menü (derin zemin: izinli alan) ---- */
+.ust-menu{position:sticky;top:0;z-index:100;background:var(--wp--preset--color--derin);color:var(--wp--custom--renk--derin-metin)}
+.ust-menu .kap{display:flex;align-items:center;gap:var(--wp--preset--spacing--50);min-height:var(--wp--custom--yerlesim--ust-menu)}
+.logo{display:inline-flex;align-items:center;flex:none}
+.logo img{block-size:28px;inline-size:auto}
+.ust-menu .logo img,.alt-bilgi .logo img{filter:brightness(0) invert(1)}
+.ana-nav{display:flex;gap:var(--wp--preset--spacing--10);margin-inline-start:var(--wp--preset--spacing--40)}
+.ana-nav a{color:var(--wp--custom--renk--derin-ikincil);text-decoration:none;font-weight:500;padding:var(--wp--preset--spacing--20) var(--wp--preset--spacing--30);border-radius:var(--wp--custom--kose--kucuk)}
+.ana-nav a:hover,.ana-nav a[aria-current="page"]{color:var(--wp--custom--renk--derin-metin);background:var(--wp--custom--renk--derin-cizgi)}
+.ust-sag{display:flex;align-items:center;gap:var(--wp--preset--spacing--30);margin-inline-start:auto}
+.dil-sec{appearance:none;background:transparent;color:var(--wp--custom--renk--derin-metin);border:1px solid var(--wp--custom--renk--derin-cizgi);border-radius:var(--wp--custom--kose--tam);padding:0 var(--wp--preset--spacing--40);min-height:38px;font:500 var(--wp--preset--font-size--kucuk) var(--wp--preset--font-family--govde);cursor:pointer}
+.dil-sec option{color:var(--wp--preset--color--metin)}
+.pro-dugme{display:inline-flex;align-items:center;gap:var(--wp--preset--spacing--20);min-height:38px;padding:0 var(--wp--preset--spacing--40);border-radius:var(--wp--custom--kose--tam);background:var(--wp--preset--color--beyaz);color:var(--wp--preset--color--ana);font:600 var(--wp--preset--font-size--kucuk)/1 var(--wp--preset--font-family--govde);border:0;cursor:pointer;text-decoration:none}
+.pro-dugme:hover{background:var(--wp--preset--color--buz);color:var(--wp--preset--color--ana)}
+.pro-dugme svg{inline-size:14px;block-size:14px}
+.menu-ac{display:none;background:transparent;border:1px solid var(--wp--custom--renk--derin-cizgi);color:var(--wp--custom--renk--derin-metin);border-radius:var(--wp--custom--kose--kucuk);min-height:38px;padding:0 var(--wp--preset--spacing--30);font:500 var(--wp--preset--font-size--kucuk) var(--wp--preset--font-family--govde);cursor:pointer}
+@media (max-width:960px){
+  .ana-nav{display:none;position:absolute;inset-inline:0;top:100%;flex-direction:column;background:var(--wp--preset--color--derin);padding:var(--wp--preset--spacing--30) var(--wp--custom--yerlesim--kenar) var(--wp--preset--spacing--50);border-top:1px solid var(--wp--custom--renk--derin-cizgi);margin:0}
+  .ana-nav.acik{display:flex}
+  .ana-nav a{padding:var(--wp--preset--spacing--30)}
+  .menu-ac{display:inline-flex;align-items:center}
+  .pro-dugme span{display:none}
+}
+@media (max-width:480px){
+  .ust-menu .kap{gap:var(--wp--preset--spacing--30)}
+  .ust-sag{gap:var(--wp--preset--spacing--20)}
+  .logo img{block-size:22px}
+  .dil-sec{max-inline-size:4.5rem;padding:0 var(--wp--preset--spacing--30)}
+}
+
+/* ---- Yan yana: metin + görsel (perde yok) ---- */
+.yan-yana{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--wp--preset--spacing--70);align-items:center}
+.yan-yana--ters>:first-child{order:2}
+.yan-yana .metin{display:flex;flex-direction:column;align-items:flex-start;gap:var(--wp--preset--spacing--40)}
+.yan-yana .metin .giris{margin-block-end:var(--wp--preset--spacing--20)}
+.dugmeler{display:flex;flex-wrap:wrap;gap:var(--wp--preset--spacing--30)}
+@media (max-width:860px){.yan-yana{grid-template-columns:1fr;gap:var(--wp--preset--spacing--60)}.yan-yana--ters>:first-child{order:0}}
+
+/* ---- Görsel yer tutucu ---- */
+.yer-tutucu{position:relative;display:grid;place-items:center;aspect-ratio:var(--oran,4/3);inline-size:100%;background:var(--wp--preset--color--notr);border:1px dashed var(--wp--custom--renk--cizgi-guclu);border-radius:var(--wp--custom--kose--buyuk);color:var(--wp--preset--color--ikincil);overflow:hidden}
+.yer-tutucu::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 49.6%,var(--wp--custom--renk--cizgi) 49.8%,var(--wp--custom--renk--cizgi) 50.2%,transparent 50.4%),linear-gradient(45deg,transparent 49.6%,var(--wp--custom--renk--cizgi) 49.8%,var(--wp--custom--renk--cizgi) 50.2%,transparent 50.4%);opacity:.6}
+.yer-tutucu span{position:relative;display:inline-flex;align-items:center;gap:var(--wp--preset--spacing--20);background:var(--wp--preset--color--beyaz);padding:var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);border-radius:var(--wp--custom--kose--tam);font-size:var(--wp--preset--font-size--kucuk);font-weight:500;box-shadow:var(--wp--preset--shadow--hafif)}
+.yer-tutucu svg{inline-size:16px;block-size:16px;color:var(--wp--preset--color--teal)}
+.yer-tutucu--kucuk{border-radius:var(--wp--custom--kose--orta)}
+.yer-tutucu--kucuk span{font-size:11px;padding:2px var(--wp--preset--spacing--30)}
+.brans-kart .yer-tutucu span{padding:6px}
+.brans-kart .yer-tutucu b{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---- Rakam şeridi ---- */
+.sayilar{display:flex;flex-wrap:wrap;gap:var(--wp--preset--spacing--50) var(--wp--preset--spacing--70);margin-block-start:var(--wp--preset--spacing--30);padding-block-start:var(--wp--preset--spacing--50);border-top:1px solid var(--wp--custom--renk--cizgi)}
+.sayilar b{display:block;font:700 var(--wp--preset--font-size--x-buyuk)/1 var(--wp--preset--font-family--baslik);color:var(--wp--preset--color--ana)}
+.sayilar span{font-size:var(--wp--preset--font-size--kucuk);color:var(--wp--preset--color--ikincil)}
+
+/* ---- Kartlar ---- */
+.izgara{display:grid;gap:var(--wp--preset--spacing--50);grid-template-columns:repeat(auto-fill,minmax(var(--kart-en,16rem),1fr))}
+.kart{position:relative;display:flex;flex-direction:column;gap:var(--wp--preset--spacing--30);background:var(--wp--preset--color--beyaz);border:1px solid var(--wp--custom--renk--cizgi);border-radius:var(--wp--custom--kose--orta);padding:var(--wp--preset--spacing--50);color:var(--wp--preset--color--metin);text-decoration:none;transition:box-shadow var(--wp--custom--hareket--orta) var(--wp--custom--hareket--egri),border-color var(--wp--custom--hareket--orta),transform var(--wp--custom--hareket--orta) var(--wp--custom--hareket--egri)}
+a.kart:hover{box-shadow:var(--wp--preset--shadow--orta);border-color:var(--wp--custom--renk--cizgi-guclu);transform:translateY(-2px);color:var(--wp--preset--color--metin)}
+.kart h3{font-size:var(--wp--preset--font-size--orta)}
+.kart p{color:var(--wp--preset--color--ikincil);font-size:var(--wp--preset--font-size--kucuk)}
+.kart .alt{margin-block-start:auto;display:flex;align-items:center;justify-content:space-between;gap:var(--wp--preset--spacing--30);color:var(--wp--preset--color--ana);font-weight:600;font-size:var(--wp--preset--font-size--kucuk)}
+.kart .no{font:500 var(--wp--preset--font-size--kucuk) var(--wp--preset--font-family--mono);color:var(--wp--preset--color--teal)}
+.kart--buz{background:var(--wp--preset--color--buz);border-color:transparent}
+
+/* Branş kartı */
+.brans-kart{flex-direction:row;align-items:center;gap:var(--wp--preset--spacing--40);padding:var(--wp--preset--spacing--40)}
+.brans-kart .yer-tutucu{inline-size:76px;flex:none;--oran:1}
+.brans-kart h3{font-size:var(--wp--preset--font-size--normal)}
+
+/* Ürün kartı */
+.urun-kart{padding:0;overflow:hidden}
+.urun-kart .yer-tutucu{border-radius:0;border:0;border-block-end:1px solid var(--wp--custom--renk--cizgi);--oran:4/3}
+.urun-kart .govde{display:flex;flex-direction:column;gap:var(--wp--preset--spacing--20);padding:var(--wp--preset--spacing--40) var(--wp--preset--spacing--50) var(--wp--preset--spacing--50);flex:1}
+.urun-kart .grup{font-size:var(--wp--preset--font-size--kucuk);color:var(--wp--preset--color--ikincil)}
+.urun-kart h3{font-size:var(--wp--preset--font-size--normal);font-weight:600}
+
+/* Rozet */
+.rozet{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:var(--wp--custom--kose--tam);background:var(--wp--custom--renk--ana-zemin);color:var(--wp--preset--color--ana);white-space:nowrap}
+.rozet svg{inline-size:12px;block-size:12px}
+.rozet--acik{background:var(--wp--custom--renk--teal-zemin);color:var(--wp--preset--color--metin)}
+.urun-kart .rozet{position:absolute;inset-block-start:var(--wp--preset--spacing--30);inset-inline-start:var(--wp--preset--spacing--30)}
+
+/* ---- Süzgeç çubuğu ---- */
+.suzgec{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:var(--wp--preset--spacing--30);margin-block-end:var(--wp--preset--spacing--40)}
+@media (max-width:760px){.suzgec{grid-template-columns:minmax(0,1fr)}}
+.alan{min-inline-size:0;display:flex;align-items:center;gap:var(--wp--preset--spacing--20);min-height:48px;padding:0 var(--wp--preset--spacing--40);background:var(--wp--preset--color--beyaz);border:1px solid var(--wp--custom--renk--cizgi-guclu);border-radius:var(--wp--custom--kose--orta);color:var(--wp--preset--color--ikincil)}
+.alan:focus-within{border-color:var(--wp--preset--color--ana);box-shadow:0 0 0 3px var(--wp--custom--renk--ana-zemin)}
+.alan input,.alan select{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:var(--wp--preset--color--metin);min-height:46px}
+.alan svg{inline-size:18px;block-size:18px;flex:none}
+.sonuc-satir{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--wp--preset--spacing--30);margin-block-end:var(--wp--preset--spacing--50);color:var(--wp--preset--color--ikincil);font-size:var(--wp--preset--font-size--kucuk)}
+.sonuc-yok{padding:var(--wp--preset--spacing--70);text-align:center;color:var(--wp--preset--color--ikincil);background:var(--wp--preset--color--notr);border-radius:var(--wp--custom--kose--orta)}
+.metin-dugme{background:none;border:0;padding:0;color:var(--wp--preset--color--ana);font:600 var(--wp--preset--font-size--kucuk) var(--wp--preset--font-family--govde);cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+
+/* ---- Çipler ---- */
+.cipler{display:flex;flex-wrap:wrap;gap:var(--wp--preset--spacing--20)}
+.cip{display:inline-flex;align-items:center;min-height:38px;padding:0 var(--wp--preset--spacing--40);border-radius:var(--wp--custom--kose--tam);border:1px solid var(--wp--custom--renk--cizgi-guclu);background:var(--wp--preset--color--beyaz);color:var(--wp--preset--color--metin);font:500 var(--wp--preset--font-size--kucuk) var(--wp--preset--font-family--govde);text-decoration:none;cursor:pointer}
+.cip:hover{border-color:var(--wp--preset--color--ana);color:var(--wp--preset--color--ana)}
+.cip[aria-current="page"],.cip[aria-pressed="true"]{background:var(--wp--preset--color--ana);border-color:var(--wp--preset--color--ana);color:var(--wp--preset--color--beyaz)}
+
+/* ---- Sayfa başı (alt sayfalar) ---- */
+.sayfa-bas{padding-block:var(--wp--preset--spacing--70) var(--wp--preset--spacing--60);background:var(--wp--preset--color--buz)}
+.yol{display:flex;flex-wrap:wrap;gap:var(--wp--preset--spacing--20);font-size:var(--wp--preset--font-size--kucuk);color:var(--wp--preset--color--ikincil);margin-block-end:var(--wp--preset--spacing--40);list-style:none;padding:0}
+.yol li+li::before{content:"/";margin-inline-end:var(--wp--preset--spacing--20);color:var(--wp--custom--renk--cizgi-guclu)}
+.yol a{color:var(--wp--preset--color--ikincil);text-decoration:none}
+.yol a:hover{color:var(--wp--preset--color--ana);text-decoration:underline}
+
+/* ---- Branş sayfası ---- */
+.brans-duzen{display:grid;grid-template-columns:16rem minmax(0,1fr);gap:var(--wp--preset--spacing--70);align-items:start}
+.brans-liste{position:sticky;top:calc(var(--wp--custom--yerlesim--ust-menu) + var(--wp--preset--spacing--40));display:flex;flex-direction:column;gap:2px;list-style:none;margin:0;padding:0}
+.brans-liste a{display:flex;justify-content:space-between;gap:var(--wp--preset--spacing--20);padding:var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);border-radius:var(--wp--custom--kose--kucuk);color:var(--wp--preset--color--metin);text-decoration:none;border-inline-start:2px solid transparent}
+.brans-liste a:hover{background:var(--wp--preset--color--buz)}
+.brans-liste a[aria-current="page"]{background:var(--wp--preset--color--buz);border-inline-start-color:var(--wp--preset--color--ana);color:var(--wp--preset--color--ana);font-weight:600}
+.brans-liste small{color:var(--wp--preset--color--ikincil);font-family:var(--wp--preset--font-family--mono)}
+@media (max-width:900px){.brans-duzen{grid-template-columns:1fr}.brans-liste{position:static;flex-direction:row;flex-wrap:wrap;gap:var(--wp--preset--spacing--20)}.brans-liste a{border:1px solid var(--wp--custom--renk--cizgi-guclu);border-radius:var(--wp--custom--kose--tam);padding:var(--wp--preset--spacing--20) var(--wp--preset--spacing--40)}.brans-liste a[aria-current="page"]{border-color:var(--wp--preset--color--ana)}.brans-liste small{display:none}}
+.grup-blok+.grup-blok{margin-block-start:var(--wp--preset--spacing--70)}
+.grup-blok h3{display:flex;align-items:baseline;gap:var(--wp--preset--spacing--30);margin-block-end:var(--wp--preset--spacing--40)}
+.grup-blok h3 small{font:500 var(--wp--preset--font-size--kucuk) var(--wp--preset--font-family--mono);color:var(--wp--preset--color--teal)}
+.cagri{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--wp--preset--spacing--50);padding:var(--wp--preset--spacing--60);border-radius:var(--wp--custom--kose--buyuk);background:var(--wp--preset--color--buz);margin-block-start:var(--wp--preset--spacing--80)}
+.cagri h3{margin-block-end:var(--wp--preset--spacing--20)}
+.cagri p{color:var(--wp--preset--color--ikincil);max-width:34rem}
+
+/* ---- Ürün detay ---- */
+.detay{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--wp--preset--spacing--70);align-items:start}
+@media (max-width:900px){.detay{grid-template-columns:1fr}}
+.galeri{display:grid;gap:var(--wp--preset--spacing--30)}
+.galeri .kucukler{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--wp--preset--spacing--30)}
+.galeri .kucukler .yer-tutucu{--oran:1}
+.bilgi{display:flex;flex-direction:column;gap:var(--wp--preset--spacing--50)}
+.bilgi h1{font-size:var(--wp--preset--font-size--x-buyuk)}
+.ozellik{display:grid;grid-template-columns:auto 1fr;gap:var(--wp--preset--spacing--20) var(--wp--preset--spacing--50);margin:0;padding:var(--wp--preset--spacing--50) 0;border-block:1px solid var(--wp--custom--renk--cizgi)}
+.ozellik dt{color:var(--wp--preset--color--ikincil);font-size:var(--wp--preset--font-size--kucuk)}
+.ozellik dd{margin:0;font-weight:500}
+.ozellik dd .cipler{gap:6px}
+.ozellik dd .cip{min-height:30px;font-size:12px;padding:0 var(--wp--preset--spacing--30)}
+.one-cikan{list-style:none;margin:0;padding:0;display:grid;gap:var(--wp--preset--spacing--30)}
+.one-cikan li{display:flex;gap:var(--wp--preset--spacing--30);align-items:flex-start}
+.one-cikan li::before{content:"";flex:none;inline-size:8px;block-size:8px;margin-block-start:.55em;border-radius:50%;background:var(--wp--preset--color--teal)}
+.belge-kutu{display:flex;gap:var(--wp--preset--spacing--40);align-items:flex-start;padding:var(--wp--preset--spacing--50);border-radius:var(--wp--custom--kose--orta);background:var(--wp--preset--color--buz)}
+.belge-kutu svg{inline-size:22px;block-size:22px;flex:none;color:var(--wp--preset--color--ana)}
+.belge-kutu b{display:block;margin-block-end:var(--wp--preset--spacing--10)}
+.belge-kutu p{font-size:var(--wp--preset--font-size--kucuk);color:var(--wp--preset--color--ikincil);margin-block-end:var(--wp--preset--spacing--30)}
+
+/* ---- Sağlık çalışanı onayı (perde yok; sayfa içinde) ---- */
+.onay{max-width:36rem;margin-inline:auto;background:var(--wp--preset--color--beyaz);border:1px solid var(--wp--custom--renk--cizgi);border-radius:var(--wp--custom--kose--buyuk);padding:var(--wp--preset--spacing--70) var(--wp--preset--spacing--60);box-shadow:var(--wp--preset--shadow--orta);display:flex;flex-direction:column;gap:var(--wp--preset--spacing--40)}
+.onay p{color:var(--wp--preset--color--ikincil)}
+.kutucuk{display:flex;gap:var(--wp--preset--spacing--30);align-items:flex-start;cursor:pointer;font-weight:500}
+.kutucuk input{inline-size:20px;block-size:20px;margin:2px 0 0;accent-color:var(--wp--preset--color--ana);flex:none}
+.hata{color:var(--wp--preset--color--ana);font-size:var(--wp--preset--font-size--kucuk);font-weight:600;min-height:1.2em}
+
+/* ---- Hücre çerçevesi (eski hücre + Pro, iframe) ---- */
+.hucre-cerceve{position:relative;background:var(--wp--preset--color--buz)}
+.hucre-cerceve iframe{display:block;inline-size:100%;block-size:var(--h,880px);border:0;background:transparent}
+.hucre-cerceve .yukleniyor{position:absolute;inset:0;display:grid;place-items:center;color:var(--wp--preset--color--ikincil);font-size:var(--wp--preset--font-size--kucuk);pointer-events:none}
+.hucre-cerceve.hazir .yukleniyor{display:none}
+.hucre-cerceve.tam iframe{position:fixed;inset:0;inline-size:100vw;block-size:100vh;block-size:100dvh;z-index:1000}
+html.hucre-tam{overflow:hidden}
+
+/* ---- Alt bilgi (derin zemin: izinli alan) ---- */
+.alt-bilgi{background:var(--wp--preset--color--derin);color:var(--wp--custom--renk--derin-ikincil);padding-block:var(--wp--preset--spacing--70) var(--wp--preset--spacing--50);font-size:var(--wp--preset--font-size--kucuk)}
+.alt-bilgi .ust{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:var(--wp--preset--spacing--60)}
+@media (max-width:760px){.alt-bilgi .ust{grid-template-columns:1fr}}
+.alt-bilgi h2{font:600 var(--wp--preset--font-size--kucuk) var(--wp--preset--font-family--govde);color:var(--wp--custom--renk--derin-metin);letter-spacing:var(--wp--custom--yazi--harf-etiket);text-transform:uppercase;margin-block-end:var(--wp--preset--spacing--30)}
+:lang(ar) .alt-bilgi h2{letter-spacing:0;text-transform:none}
+.alt-bilgi ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--wp--preset--spacing--20)}
+.alt-bilgi a{color:var(--wp--custom--renk--derin-ikincil);text-decoration:none}
+.alt-bilgi a:hover{color:var(--wp--custom--renk--derin-metin);text-decoration:underline}
+.alt-bilgi .logo{margin-block-end:var(--wp--preset--spacing--40)}
+.alt-bilgi .alt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--wp--preset--spacing--30);margin-block-start:var(--wp--preset--spacing--60);padding-block-start:var(--wp--preset--spacing--50);border-top:1px solid var(--wp--custom--renk--derin-cizgi)}
+.alt-bilgi .vurgu{color:var(--wp--custom--renk--derin-vurgu)}
+
+/* ---- Hareket azaltma ---- */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

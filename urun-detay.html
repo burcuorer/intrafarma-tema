@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr" data-sayfa="urunler">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ürün · Intrafarma</title>
+<link rel="icon" type="image/png" href="tema/logo.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="tema/tokens.css">
+<link rel="stylesheet" href="tema/tema.css">
+</head>
+<body>
+<header id="ust"></header>
+
+<main id="icerik">
+  <section class="bolum bolum--sik">
+    <div class="kap">
+      <ol class="yol" id="yol"></ol>
+      <div id="govde"></div>
+    </div>
+  </section>
+  <section class="bolum bant-buz" id="benzerBolum" hidden>
+    <div class="kap">
+      <div class="bolum-bas"><div><h2 data-t="benzer"></h2></div><a class="bag" id="benzerTum" href="urunler.html"><span data-t="tumunu_gor"></span><span class="ok" aria-hidden="true">→</span></a></div>
+      <div class="izgara" id="benzer" style="--kart-en:14.5rem"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="alt"></footer>
+
+<script src="tema/veri.js"></script>
+<script src="tema/i18n.js"></script>
+<script src="tema/sayfa.js"></script>
+<script>
+(function(){
+var S=window.IFS,t=S.t,esc=S.esc,$=function(i){return document.getElementById(i);};
+var slug=new URLSearchParams(location.search).get('u');
+var p=S.urunBul(slug)||(slug?null:S.urunler[0]);
+
+function yol(son){
+  $('yol').innerHTML='<li><a href="index.html">'+esc(t('ana_sayfa'))+'</a></li><li><a href="urunler.html">'+esc(t('nav_urunler'))+'</a></li>'+
+    (p?'<li><a href="urunler.html?grup='+S.eksenSlug[p.a]+'">'+esc(S.eksenAd(p.a))+'</a></li>':'')+(son?'<li>'+esc(son)+'</li>':'');
+}
+
+/* Sağlık çalışanı onayı: perde yok, sayfanın içinde kart olarak */
+function onayCiz(){
+  yol(p.ad);$('benzerBolum').hidden=true;
+  $('govde').innerHTML='<form class="onay" id="onay" novalidate>'+
+    '<p class="etiket">'+esc(t('kapi_ey'))+'</p><h1 style="font-size:var(--wp--preset--font-size--x-buyuk)">'+esc(t('kapi_h'))+'</h1>'+
+    '<p>'+esc(t('kapi_p'))+'</p>'+
+    '<label class="kutucuk"><input type="checkbox" id="beyan"><span>'+esc(t('kapi_beyan'))+'</span></label>'+
+    '<p class="hata" id="hata" role="alert"></p>'+
+    '<div class="dugmeler"><button class="dugme" type="submit">'+esc(t('kapi_devam'))+'</button><a class="dugme dugme--ikincil" href="index.html">'+esc(t('kapi_geri'))+'</a></div></form>';
+  $('onay').addEventListener('submit',function(e){e.preventDefault();
+    if(!$('beyan').checked){$('hata').textContent=t('kapi_hata');$('beyan').focus();return;}
+    S.onayla();ciz();});
+}
+
+function detayCiz(){
+  document.title=p.ad+' · Intrafarma';yol(p.ad);
+  var br=p.ca.map(function(i){return '<a class="cip" href="brans.html?b='+S.bransSlug[i]+'">'+esc(S.bransAd(i))+'</a>';}).join('');
+  $('govde').innerHTML='<div class="detay">'+
+    '<div class="galeri">'+S.yerTutucu('','4/3')+'<div class="kucukler">'+[1,2,3,4].map(function(){return S.yerTutucu('yer-tutucu--kucuk');}).join('')+'</div></div>'+
+    '<div class="bilgi">'+
+      '<div><p class="etiket">'+esc(S.eksenAd(p.a))+'</p><h1>'+esc(p.ad)+'</h1></div>'+
+      (p.acik?'<span class="rozet rozet--acik" style="align-self:flex-start">'+esc(t('acik_urun'))+'</span>':'<span class="rozet" style="align-self:flex-start">'+S.ik.kilit+esc(t('kilit'))+'</span>')+
+      '<p class="giris">'+esc(t('urun_aciklama'))+'</p>'+
+      '<dl class="ozellik"><dt>'+esc(t('dt_grup'))+'</dt><dd><a href="urunler.html?grup='+S.eksenSlug[p.a]+'">'+esc(S.eksenAd(p.a))+'</a></dd>'+
+        (br?'<dt>'+esc(t('dt_brans'))+'</dt><dd><div class="cipler">'+br+'</div></dd>':'')+'</dl>'+
+      '<div><h2 style="font-size:var(--wp--preset--font-size--orta);margin-block-end:var(--wp--preset--spacing--30)">'+esc(t('one_cikan'))+'</h2>'+
+        '<ul class="one-cikan"><li>'+esc(t('oc_1'))+'</li><li>'+esc(t('oc_2'))+'</li><li>'+esc(t('oc_3'))+'</li></ul></div>'+
+      '<div class="belge-kutu">'+S.ik.belge+'<div><b>'+esc(t('dt_belgeler'))+'</b><p>'+esc(t('belge_pro'))+'</p>'+
+        '<a class="bag" href="index.html#pro">'+esc(t('pro_ac'))+' <span class="ok" aria-hidden="true">→</span></a></div></div>'+
+      '<div class="dugmeler"><a class="dugme" href="#iletisim">'+esc(t('numune'))+'</a><a class="dugme dugme--ikincil" href="urunler.html">'+esc(t('geri'))+'</a></div>'+
+    '</div></div>';
+  var B=S.urunler.filter(function(x){return x!==p&&x.a===p.a;}).slice(0,4);
+  $('benzerBolum').hidden=!B.length;$('benzer').innerHTML=B.map(S.urunKart).join('');
+  $('benzerTum').href='urunler.html?grup='+S.eksenSlug[p.a];
+}
+
+function ciz(){
+  if(!p){yol('');$('govde').innerHTML='<p class="sonuc-yok">'+esc(t('sayfa_yok'))+' <a href="urunler.html">'+esc(t('geri'))+'</a></p>';return;}
+  if(!p.acik&&!S.onayli())onayCiz();else detayCiz();
+}
+ciz();document.addEventListener('if:dil',ciz);
+})();
+</script>
+</body>
+</html>

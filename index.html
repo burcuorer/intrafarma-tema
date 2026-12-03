@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="tr" data-sayfa="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Intrafarma · Açık tema</title>
+<link rel="icon" type="image/png" href="tema/logo.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="tema/tokens.css">
+<link rel="stylesheet" href="tema/tema.css">
+</head>
+<body>
+<header id="ust"></header>
+
+<main id="icerik">
+
+  <!-- 1. Giriş: metin solda, görsel sağda (görsel üstünde perde yok) -->
+  <section class="bolum">
+    <div class="kap yan-yana">
+      <div class="metin">
+        <p class="etiket" data-t="ana_ey"></p>
+        <h1 data-t="ana_h"></h1>
+        <p class="giris" data-t="ana_p"></p>
+        <div class="dugmeler">
+          <a class="dugme" href="urunler.html"><span data-t="ana_cta1"></span><span class="ok" aria-hidden="true">→</span></a>
+          <a class="dugme dugme--ikincil" href="brans.html" data-t="ana_cta2"></a>
+        </div>
+        <div class="sayilar">
+          <div><b id="sayBrans" data-say="08">08</b><span data-t="sayi_1"></span></div>
+          <div><b id="sayGrup" data-say="09">09</b><span data-t="sayi_2"></span></div>
+          <div><b data-say="07">07</b><span data-t="sayi_3"></span></div>
+        </div>
+      </div>
+      <div id="girisGorsel"></div>
+    </div>
+  </section>
+
+  <!-- 2. Etkileşimli hücre + Pro (eski modül, hucre.html içinde aynen çalışır) -->
+  <section class="hucre-cerceve" id="hucre" aria-label="Intrafarma">
+    <iframe id="hucreCerceve" title="Intrafarma" loading="lazy"></iframe>
+    <div class="yukleniyor" data-t="hucre_yukleniyor"></div>
+  </section>
+
+  <!-- 3. Branşlar -->
+  <section class="bolum">
+    <div class="kap">
+      <div class="bolum-bas">
+        <div><p class="etiket" data-t="nav_brans"></p><h2 data-t="brans_h"></h2><p data-t="brans_p"></p></div>
+        <a class="bag" href="brans.html"><span data-t="tumunu_gor"></span><span class="ok" aria-hidden="true">→</span></a>
+      </div>
+      <div class="izgara" id="bransIzgara" style="--kart-en:17rem"></div>
+    </div>
+  </section>
+
+  <!-- 4. Ürün grupları -->
+  <section class="bolum bant-buz">
+    <div class="kap">
+      <div class="bolum-bas">
+        <div><p class="etiket" data-t="nav_urunler"></p><h2 data-t="eksen_h"></h2><p data-t="eksen_p"></p></div>
+        <a class="bag" href="urunler.html"><span data-t="tumunu_gor"></span><span class="ok" aria-hidden="true">→</span></a>
+      </div>
+      <div class="izgara" id="grupIzgara" style="--kart-en:15rem"></div>
+    </div>
+  </section>
+
+  <!-- 5. Özel üretim: görsel solda, metin sağda -->
+  <section class="bolum" id="uretim">
+    <div class="kap yan-yana yan-yana--ters">
+      <div class="metin">
+        <p class="etiket" data-t="nav_uretim"></p>
+        <h2 data-t="uretim_h"></h2>
+        <p class="giris" data-t="uretim_p"></p>
+        <a class="dugme dugme--ikincil" href="#iletisim"><span data-t="daha_fazla"></span><span class="ok" aria-hidden="true">→</span></a>
+      </div>
+      <div id="uretimGorsel"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="alt"></footer>
+
+<script src="tema/veri.js"></script>
+<script src="tema/i18n.js"></script>
+<script src="tema/sayfa.js"></script>
+<script>
+(function(){
+var S=window.IFS,t=S.t,esc=S.esc;
+document.getElementById('sayBrans').setAttribute('data-say',String(S.bransSayisi).padStart(2,'0'));
+document.getElementById('sayGrup').setAttribute('data-say',String(S.eksenSayisi).padStart(2,'0'));
+
+function ciz(){
+  document.getElementById('girisGorsel').innerHTML=S.yerTutucu('', '4/3');
+  document.getElementById('uretimGorsel').innerHTML=S.yerTutucu('', '5/4');
+  var b='';
+  for(var i=0;i<S.bransSayisi;i++){
+    var n=S.urunler.filter(function(p){return p.ca.indexOf(i)>=0;}).length;
+    b+='<a class="kart brans-kart" href="brans.html?b='+S.bransSlug[i]+'">'+S.yerTutucu('yer-tutucu--kucuk')+
+       '<div><h3>'+esc(S.bransAd(i))+'</h3><p>'+esc(t('urun_sayisi',{n:n}))+'</p></div></a>';
+  }
+  document.getElementById('bransIzgara').innerHTML=b;
+  var g='';
+  for(var a=0;a<S.eksenSayisi;a++){
+    var m=S.urunler.filter(function(p){return S.urunGrupta(p,a);}).length;
+    g+='<a class="kart" href="urunler.html?grup='+S.eksenSlug[a]+'"><span class="no">'+String(a+1).padStart(2,'0')+'</span>'+
+       '<h3>'+esc(S.eksenAd(a))+'</h3><span class="alt"><span>'+esc(t('urun_sayisi',{n:m}))+'</span><span class="ok" aria-hidden="true">→</span></span></a>';
+  }
+  document.getElementById('grupIzgara').innerHTML=g;
+}
+ciz();S.sayac();
+document.addEventListener('if:dil',ciz);
+
+/* ---- hücre çerçevesi ---- */
+var kap=document.getElementById('hucre'),fr=document.getElementById('hucreCerceve'),hazir=false,kapiBekle=false;
+fr.src='hucre.html?dil='+S.dil();
+fr.addEventListener('load',function(){hazir=true;kap.classList.add('hazir');if(kapiBekle){kapiBekle=false;gonder({if:'kapi'});}});
+function gonder(m){try{fr.contentWindow.postMessage(m,location.origin);}catch(e){}}
+addEventListener('message',function(e){
+  if(e.origin!==location.origin||e.source!==fr.contentWindow||!e.data)return;
+  if(e.data.if==='yukseklik'&&e.data.h>200)kap.style.setProperty('--h',e.data.h+'px');
+  if(e.data.if==='tam'){kap.classList.toggle('tam',!!e.data.acik);document.documentElement.classList.toggle('hucre-tam',!!e.data.acik);}
+});
+document.addEventListener('if:dil',function(e){gonder({if:'dil',dil:e.detail});});
+function proAc(){
+  kap.scrollIntoView({behavior:'smooth',block:'start'});
+  if(fr.loading==='lazy')fr.loading='eager';
+  if(hazir)gonder({if:'kapi'});else kapiBekle=true;
+}
+document.getElementById('proDugme').addEventListener('click',function(e){e.preventDefault();proAc();});
+if(location.hash==='#pro')setTimeout(proAc,200);
+addEventListener('hashchange',function(){if(location.hash==='#pro')proAc();});
+})();
+</script>
+</body>
+</html>

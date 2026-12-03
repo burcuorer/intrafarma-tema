@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="tr" data-sayfa="stil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Stil rehberi · Intrafarma</title>
+<link rel="icon" type="image/png" href="tema/logo.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="tema/tokens.css">
+<link rel="stylesheet" href="tema/tema.css">
+<style>
+/* Yalnız rehber sayfasına özel düzen; renkler yine değişkenlerden */
+.sr-nav{display:flex;flex-wrap:wrap;gap:var(--wp--preset--spacing--20);margin-block-start:var(--wp--preset--spacing--50)}
+.sr-bolum{padding-block:var(--wp--preset--spacing--70);border-top:1px solid var(--wp--custom--renk--cizgi);scroll-margin-top:calc(var(--wp--custom--yerlesim--ust-menu) + 1rem)}
+.sr-bolum>h2{margin-block-end:var(--wp--preset--spacing--20)}
+.sr-bolum>p.giris{margin-block-end:var(--wp--preset--spacing--60)}
+.renkler{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:var(--wp--preset--spacing--40)}
+.renk{border:1px solid var(--wp--custom--renk--cizgi);border-radius:var(--wp--custom--kose--orta);overflow:hidden;background:var(--wp--preset--color--beyaz)}
+.renk .ornek{block-size:110px;display:flex;align-items:flex-end;padding:var(--wp--preset--spacing--30);font-weight:600;font-size:var(--wp--preset--font-size--kucuk)}
+.renk .ic{padding:var(--wp--preset--spacing--40);display:grid;gap:4px;font-size:var(--wp--preset--font-size--kucuk)}
+.renk .ic b{font-size:var(--wp--preset--font-size--normal)}
+.renk code,.sr code{font-family:var(--wp--preset--font-family--mono);font-size:12px;color:var(--wp--preset--color--ikincil);word-break:break-all}
+.renk .kural{color:var(--wp--preset--color--metin)}
+.kontrast{display:flex;flex-wrap:wrap;gap:6px;margin-block-start:4px}
+.kontrast span{font:500 11px var(--wp--preset--font-family--mono);padding:2px 6px;border-radius:4px;background:var(--wp--preset--color--notr);color:var(--wp--preset--color--metin)}
+.kontrast span.zayif{background:var(--wp--custom--renk--teal-zemin)}
+.olcek{display:grid;gap:var(--wp--preset--spacing--40)}
+.olcek>div{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:var(--wp--preset--spacing--40);align-items:baseline;padding-block-end:var(--wp--preset--spacing--40);border-bottom:1px solid var(--wp--custom--renk--cizgi)}
+@media (max-width:700px){.olcek>div{grid-template-columns:1fr}}
+.kutu-ornek{display:flex;flex-wrap:wrap;gap:var(--wp--preset--spacing--40);align-items:flex-end}
+.kutu-ornek>div{display:grid;gap:6px;justify-items:start;font-size:var(--wp--preset--font-size--kucuk)}
+.bosluk-cubuk{block-size:16px;background:var(--wp--preset--color--teal);border-radius:3px}
+.kose-ornek{inline-size:84px;block-size:64px;background:var(--wp--preset--color--buz);border:1px solid var(--wp--custom--renk--cizgi-guclu)}
+.golge-ornek{inline-size:140px;block-size:84px;background:var(--wp--preset--color--beyaz);border-radius:var(--wp--custom--kose--orta)}
+.sira{display:flex;flex-wrap:wrap;gap:var(--wp--preset--spacing--30);align-items:center;margin-block-end:var(--wp--preset--spacing--50)}
+.derin-ornek{background:var(--wp--preset--color--derin);border-radius:var(--wp--custom--kose--orta);padding:var(--wp--preset--spacing--50);color:var(--wp--custom--renk--derin-metin)}
+.kural-liste{display:grid;gap:var(--wp--preset--spacing--30);grid-template-columns:repeat(auto-fill,minmax(18rem,1fr));list-style:none;margin:0;padding:0}
+.kural-liste li{padding:var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);background:var(--wp--preset--color--buz);border-radius:var(--wp--custom--kose--orta);font-size:var(--wp--preset--font-size--kucuk)}
+.kural-liste b{display:block;font-size:var(--wp--preset--font-size--normal);margin-block-end:4px}
+.tablo{inline-size:100%;border-collapse:collapse;font-size:var(--wp--preset--font-size--kucuk)}
+.tablo th,.tablo td{text-align:start;padding:var(--wp--preset--spacing--30);border-bottom:1px solid var(--wp--custom--renk--cizgi);vertical-align:top}
+.tablo th{color:var(--wp--preset--color--ikincil);font-weight:600}
+.tablo-kap{overflow-x:auto}
+.rtl-kutu{border:1px dashed var(--wp--custom--renk--cizgi-guclu);border-radius:var(--wp--custom--kose--buyuk);padding:var(--wp--preset--spacing--60)}
+</style>
+</head>
+<body>
+<header id="ust"></header>
+
+<main id="icerik" class="sr">
+  <section class="sayfa-bas">
+    <div class="kap">
+      <ol class="yol"><li><a href="index.html" data-t="ana_sayfa"></a></li><li data-t="ft_stil"></li></ol>
+      <p class="etiket">Intrafarma · açık tema · v0.1</p>
+      <h1 data-t="ft_stil"></h1>
+      <p class="giris" style="margin-block-start:var(--wp--preset--spacing--30)">Yeni temanın renkleri, yazı tipleri, ölçüleri ve bileşenleri. Tüm değerler <code>tema/tokens.css</code> içinde CSS değişkeni olarak tanımlıdır ve WordPress <code>theme.json</code> adlarıyla birebir eşleşir.</p>
+      <nav class="sr-nav" aria-label="Rehber bölümleri">
+        <a class="cip" href="#renk">Renkler</a><a class="cip" href="#yazi">Yazı</a><a class="cip" href="#olcu">Boşluk · köşe · gölge</a>
+        <a class="cip" href="#ogeler">Düğme ve form</a><a class="cip" href="#kart">Kartlar</a><a class="cip" href="#gorsel">Görsel ve metin</a>
+        <a class="cip" href="#rtl">Arapça (RTL)</a><a class="cip" href="#wp">theme.json</a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="kap">
+
+    <!-- RENKLER -->
+    <section class="sr-bolum" id="renk">
+      <h2>Renkler</h2>
+      <p class="giris">Sekiz renk. Oranlar WCAG kontrastıdır; normal metin için en az 4,5, büyük metin ve ikon için en az 3 gerekir. Değerler sayfa açılırken değişkenlerden hesaplanır.</p>
+      <div class="renkler" id="renkler"></div>
+    </section>
+
+    <!-- KURALLAR -->
+    <section class="sr-bolum">
+      <h2>Kullanım kuralları</h2>
+      <p class="giris">Sayfalar açık zeminli kalır; koyu yüzey yalnız çerçevede kullanılır.</p>
+      <ul class="kural-liste">
+        <li><b>Derin lacivert yalnız çerçevede</b>Üst menü ve footer dışında zemin, kart ya da bant olarak kullanılmaz.</li>
+        <li><b>Zeminler: beyaz, buz, sıcak nötr</b>Bölümler bu üç zemin arasında sırayla değişir. Görsel yer tutucuları sıcak nötr zemindedir.</li>
+        <li><b>Teal yalnız vurgu</b>İkon, ince çizgi, rakam ve rozet zemini için kullanılır. Beyaz zeminde kontrastı 3,4 olduğu için küçük metinde kullanılmaz.</li>
+        <li><b>Ana mavi = eylem</b>Birincil düğme, bağlantı ve seçili durum ana mavidir. Açık mavi yalnız üzerine gelme durumudur.</li>
+        <li><b>Fotoğrafa perde yok</b>Metin fotoğrafın üstüne bindirilmez ve fotoğraf karartılmaz. Metin fotoğrafın yanında durur, telefonda fotoğrafın altına iner.</li>
+        <li><b>Renk kodu yazılmaz</b>Sayfa ve bileşen CSS'inde yalnız <code>var(--wp--…)</code> değişkenleri kullanılır.</li>
+      </ul>
+    </section>
+
+    <!-- YAZI -->
+    <section class="sr-bolum" id="yazi">
+      <h2>Yazı</h2>
+      <p class="giris">Başlıklar Schibsted Grotesk, gövde metni IBM Plex Sans ile dizilir. Arapça için IBM Plex Sans Arabic, kod ve rakam etiketleri için IBM Plex Mono kullanılır. Kiril karakterli metin IBM Plex Sans ile dizilir. Ölçüler ekran genişliğine göre akışkandır.</p>
+      <div class="olcek">
+        <div><code>--wp--preset--font-size--xx-buyuk</code><h1>Rejeneratif çözümler</h1></div>
+        <div><code>--wp--preset--font-size--x-buyuk</code><h2>Branşa göre ürünler</h2></div>
+        <div><code>--wp--preset--font-size--buyuk</code><h3>Ortopedi ve Travmatoloji</h3></div>
+        <div><code>--wp--preset--font-size--orta</code><p style="font-size:var(--wp--preset--font-size--orta)">Giriş paragrafı: sayfanın ne sunduğunu bir iki cümlede anlatır.</p></div>
+        <div><code>--wp--preset--font-size--normal</code><p>Gövde metni. Satır yüksekliği 1,6; satır uzunluğu 46 rem'i geçmez. Ürün açıklamaları ve uzun metinler bu ölçüdedir.</p></div>
+        <div><code>--wp--preset--font-size--kucuk</code><p style="font-size:var(--wp--preset--font-size--kucuk);color:var(--wp--preset--color--ikincil)">Dipnot, etiket ve kart açıklaması.</p></div>
+        <div><code>.etiket</code><p class="etiket" style="margin:0">Bölüm etiketi</p></div>
+        <div><code>Arapça · Plex Sans Arabic</code><p lang="ar" dir="rtl" style="font-family:var(--wp--preset--font-family--arapca);font-size:var(--wp--preset--font-size--buyuk)">حلول تجديدية مختارة وفق الحاجة السريرية</p></div>
+        <div><code>Rusça · Plex Sans</code><p lang="ru" style="font-size:var(--wp--preset--font-size--buyuk)">Регенеративные решения для клинической практики</p></div>
+      </div>
+    </section>
+
+    <!-- ÖLÇÜLER -->
+    <section class="sr-bolum" id="olcu">
+      <h2>Boşluk, köşe, gölge</h2>
+      <p class="giris">Boşluklar 8 adımlık bir ölçekten seçilir. Büyük boşluklar ekran genişliğine göre akışkandır. Telefonda yan boşluk 16 px'tir.</p>
+      <h3 style="margin-block-end:var(--wp--preset--spacing--40)">Boşluk</h3>
+      <div class="kutu-ornek" id="bosluklar" style="margin-block-end:var(--wp--preset--spacing--60)"></div>
+      <h3 style="margin-block-end:var(--wp--preset--spacing--40)">Köşe</h3>
+      <div class="kutu-ornek" style="margin-block-end:var(--wp--preset--spacing--60)">
+        <div><span class="kose-ornek" style="border-radius:var(--wp--custom--kose--kucuk)"></span><code>kose--kucuk · 6px</code></div>
+        <div><span class="kose-ornek" style="border-radius:var(--wp--custom--kose--orta)"></span><code>kose--orta · 12px</code></div>
+        <div><span class="kose-ornek" style="border-radius:var(--wp--custom--kose--buyuk)"></span><code>kose--buyuk · 20px</code></div>
+        <div><span class="kose-ornek" style="border-radius:var(--wp--custom--kose--tam)"></span><code>kose--tam</code></div>
+      </div>
+      <h3 style="margin-block-end:var(--wp--preset--spacing--40)">Gölge</h3>
+      <div class="kutu-ornek">
+        <div><span class="golge-ornek" style="box-shadow:var(--wp--preset--shadow--hafif)"></span><code>shadow--hafif</code></div>
+        <div><span class="golge-ornek" style="box-shadow:var(--wp--preset--shadow--orta)"></span><code>shadow--orta</code></div>
+        <div><span class="golge-ornek" style="box-shadow:var(--wp--preset--shadow--yuksek)"></span><code>shadow--yuksek</code></div>
+      </div>
+    </section>
+
+    <!-- ÖĞELER -->
+    <section class="sr-bolum" id="ogeler">
+      <h2>Düğme, bağlantı, rozet, form</h2>
+      <p class="giris">Dokunma alanı en az 38 px, birincil düğmeler 48 px yüksekliğindedir. Klavye odağı açık mavi halkayla gösterilir.</p>
+      <div class="sira">
+        <a class="dugme" href="#ogeler">Birincil düğme <span class="ok" aria-hidden="true">→</span></a>
+        <a class="dugme dugme--ikincil" href="#ogeler">İkincil düğme</a>
+        <a class="dugme dugme--kucuk" href="#ogeler">Küçük</a>
+        <button class="dugme" type="button" disabled>Pasif</button>
+        <a class="bag" href="#ogeler">Metin bağlantısı <span class="ok" aria-hidden="true">→</span></a>
+      </div>
+      <div class="sira">
+        <span class="rozet" id="rozetKilit">Sağlık çalışanlarına özel</span>
+        <span class="rozet rozet--acik">Herkese açık</span>
+        <span class="cip">Çip</span><span class="cip" aria-pressed="true">Seçili çip</span>
+      </div>
+      <div class="suzgec" style="max-width:52rem">
+        <label class="alan"><span class="gizli-etiket">Arama</span><input type="search" placeholder="Ürün ara"></label>
+        <label class="alan"><span class="gizli-etiket">Seçim</span><select><option>Tüm gruplar</option></select></label>
+        <label class="kutucuk" style="align-self:center"><input type="checkbox" checked><span>Onay kutusu</span></label>
+      </div>
+      <div class="derin-ornek" style="margin-block-start:var(--wp--preset--spacing--50)">
+        <p style="font-size:var(--wp--preset--font-size--kucuk);color:var(--wp--custom--renk--derin-ikincil);margin-block-end:var(--wp--preset--spacing--30)">Derin zemin örneği (yalnız üst menü ve footer)</p>
+        <div class="sira" style="margin:0"><select class="dil-sec"><option>TR · Türkçe</option></select><a class="pro-dugme" href="#ogeler">Sağlık çalışanı girişi</a><span style="color:var(--wp--custom--renk--derin-vurgu)">Vurgu metni</span></div>
+      </div>
+    </section>
+
+    <!-- KARTLAR -->
+    <section class="sr-bolum" id="kart">
+      <h2>Kartlar</h2>
+      <p class="giris">Kartlar beyaz zeminli, ince çizgili ve gölgesizdir. Üzerine gelince hafifçe yükselir. Ürün kartının görsel alanı 4:3 oranındadır.</p>
+      <div class="izgara" id="kartlar" style="--kart-en:15rem"></div>
+    </section>
+
+    <!-- GÖRSEL VE METİN -->
+    <section class="sr-bolum" id="gorsel">
+      <h2>Görsel ve metin</h2>
+      <p class="giris">Fotoğraf ile metin yan yana durur. Fotoğrafın üstüne yazı yazılmaz, koyu perde konmaz. Ters düzende (<code>.yan-yana--ters</code>) görsel önce gelir. Telefonda metin üstte, görsel altta yer alır.</p>
+      <div class="yan-yana" style="margin-block-end:var(--wp--preset--spacing--70)">
+        <div class="metin"><p class="etiket">Doğru kullanım</p><h3>Başlık ve metin görselin yanında</h3><p class="giris">Görsel kendi alanında, kırpılmadan ve karartılmadan durur. Metin her zaman tam kontrastla okunur.</p><a class="dugme dugme--ikincil" href="#gorsel">Düğme</a></div>
+        <div id="ornekGorsel"></div>
+      </div>
+    </section>
+
+    <!-- RTL -->
+    <section class="sr-bolum" id="rtl">
+      <h2>Arapça (RTL)</h2>
+      <p class="giris">Arapça seçildiğinde sayfa sağdan sola akar. Yön için yalnız mantıksal özellikler kullanıldığından ayrı bir RTL stil dosyası gerekmez. Ok işaretleri kendiliğinden döner. Aşağıdaki kutu yalnız bu bölümde yönü değiştirir.</p>
+      <div class="sira"><button class="dugme dugme--kucuk dugme--ikincil" type="button" id="rtlDugme" aria-pressed="false">Kutuyu RTL göster</button><span style="font-size:var(--wp--preset--font-size--kucuk);color:var(--wp--preset--color--ikincil)">Tüm siteyi Arapça görmek için üst menüden <b>AR</b> seçin.</span></div>
+      <div class="rtl-kutu" id="rtlKutu">
+        <div class="yan-yana">
+          <div class="metin"><p class="etiket" id="rtlEt">Branşlar</p><h3 id="rtlH">Branşa göre ürünler</h3><p class="giris" id="rtlP">Her branş için uygun ürün gruplarını tek sayfada görün.</p><a class="dugme" href="#rtl"><span id="rtlD">Ürünleri incele</span><span class="ok" aria-hidden="true">→</span></a></div>
+          <div id="rtlGorsel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME.JSON -->
+    <section class="sr-bolum" id="wp">
+      <h2>WordPress theme.json eşlemesi</h2>
+      <p class="giris">Değişken adları, WordPress'in theme.json'dan ürettiği adlarla aynıdır. Taşırken <code>theme.json.taslak</code> dosyası esas alınır ve <code>tokens.css</code> kaldırılır.</p>
+      <div class="tablo-kap"><table class="tablo">
+        <thead><tr><th>CSS değişkeni</th><th>theme.json yolu</th></tr></thead>
+        <tbody>
+          <tr><td><code>--wp--preset--color--{slug}</code></td><td><code>settings.color.palette[]</code></td></tr>
+          <tr><td><code>--wp--preset--font-family--{slug}</code></td><td><code>settings.typography.fontFamilies[]</code></td></tr>
+          <tr><td><code>--wp--preset--font-size--{slug}</code></td><td><code>settings.typography.fontSizes[]</code> (akışkan değerler <code>size</code> içinde clamp())</td></tr>
+          <tr><td><code>--wp--preset--spacing--{10…80}</code></td><td><code>settings.spacing.spacingSizes[]</code></td></tr>
+          <tr><td><code>--wp--preset--shadow--{slug}</code></td><td><code>settings.shadow.presets[]</code></td></tr>
+          <tr><td><code>--wp--style--global--content-size / wide-size</code></td><td><code>settings.layout.contentSize / wideSize</code></td></tr>
+          <tr><td><code>--wp--custom--{grup}--{ad}</code></td><td><code>settings.custom.{grup}.{ad}</code> (köşe, yazı, renk türevleri, hücre zemini, hareket)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+  </div>
+</main>
+
+<footer id="alt"></footer>
+
+<script src="tema/veri.js"></script>
+<script src="tema/i18n.js"></script>
+<script src="tema/sayfa.js"></script>
+<script>
+(function(){
+var S=window.IFS,$=function(i){return document.getElementById(i);};
+var cs=getComputedStyle(document.documentElement);
+function v(n){return cs.getPropertyValue(n).trim();}
+function lum(h){h=h.replace('#','');return [0,2,4].map(function(i){var c=parseInt(h.substr(i,2),16)/255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4);}).reduce(function(s,c,i){return s+c*[.2126,.7152,.0722][i];},0);}
+function oran(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+var R=[
+ ['ana','Ana mavi','Birincil düğme, bağlantı, seçili durum, etiket.'],
+ ['acik','Açık mavi','Yalnız üzerine gelme ve etkin durum.'],
+ ['derin','Derin lacivert','YALNIZ üst menü ve footer zemini.'],
+ ['teal','Teal','İkon, ince çizgi, rakam, rozet zemini. Küçük metinde kullanılmaz.'],
+ ['buz','Buz','Açık bant, sayfa başı, bilgi kutusu zemini.'],
+ ['notr','Sıcak nötr','Görsel yer tutucu, ikincil bant zemini.'],
+ ['metin','Metin','Başlık ve gövde metni.'],
+ ['ikincil','İkincil metin','Açıklama, dipnot, form etiketi.']
+];
+var beyaz=v('--wp--preset--color--beyaz'),metin=v('--wp--preset--color--metin'),buz=v('--wp--preset--color--buz');
+$('renkler').innerHTML=R.map(function(r){
+  var n='--wp--preset--color--'+r[0],h=v(n).toUpperCase();
+  var ob=oran(h,beyaz),om=oran(h,metin),oz=oran(h,buz);
+  var yazi=ob>=om?'var(--wp--preset--color--beyaz)':'var(--wp--preset--color--metin)';
+  function e(o,ad){return '<span class="'+(o<4.5?'zayif':'')+'">'+ad+' '+o.toFixed(1).replace('.',',')+(o>=4.5?' AA':o>=3?' AA büyük':'')+'</span>';}
+  return '<div class="renk"><div class="ornek" style="background:var('+n+');color:'+yazi+(r[0]==='buz'||r[0]==='notr'?';border-bottom:1px solid var(--wp--custom--renk--cizgi)':'')+'">Aa '+h+'</div>'+
+    '<div class="ic"><b>'+r[1]+'</b><code>'+n+'</code><span class="kural">'+r[2]+'</span>'+
+    '<div class="kontrast">'+e(ob,'beyazda')+e(oz,'buzda')+e(om,'metinle')+'</div></div></div>';
+}).join('');
+
+/* boşluk ölçeği */
+$('bosluklar').innerHTML=[10,20,30,40,50,60,70,80].map(function(k){
+  return '<div><span class="bosluk-cubuk" style="inline-size:var(--wp--preset--spacing--'+k+')"></span><code>spacing--'+k+'</code><code>'+v('--wp--preset--spacing--'+k)+'</code></div>';}).join('');
+
+$('rozetKilit').insertAdjacentHTML('afterbegin',S.ik.kilit);
+
+/* kart örnekleri */
+function kartlar(){
+  var p=S.urunler.filter(function(x){return !x.acik;})[0],q=S.urunler.filter(function(x){return x.acik;})[0];
+  $('kartlar').innerHTML=S.urunKart(p)+S.urunKart(q)+
+   '<a class="kart" href="urunler.html"><span class="no">01</span><h3>'+S.esc(S.eksenAd(0))+'</h3><span class="alt"><span>'+S.esc(S.t('urun_sayisi',{n:7}))+'</span><span class="ok" aria-hidden="true">→</span></span></a>'+
+   '<a class="kart brans-kart" href="brans.html">'+S.yerTutucu('yer-tutucu--kucuk')+'<div><h3>'+S.esc(S.bransAd(0))+'</h3><p>'+S.esc(S.t('urun_sayisi',{n:24}))+'</p></div></a>';
+  $('ornekGorsel').innerHTML=S.yerTutucu('','4/3');
+  $('rtlGorsel').innerHTML=S.yerTutucu('','4/3');
+}
+kartlar();document.addEventListener('if:dil',kartlar);
+
+/* RTL kutusu */
+var TR={et:'Branşlar',h:'Branşa göre ürünler',p:'Her branş için uygun ürün gruplarını tek sayfada görün.',d:'Ürünleri incele'};
+$('rtlDugme').addEventListener('click',function(){
+  var k=$('rtlKutu'),ac=k.getAttribute('dir')!=='rtl',A=window.IFT.m.ar;
+  k.setAttribute('dir',ac?'rtl':'ltr');k.setAttribute('lang',ac?'ar':'tr');this.setAttribute('aria-pressed',String(ac));
+  $('rtlEt').textContent=ac?A.nav_brans:TR.et;$('rtlH').textContent=ac?A.brans_h:TR.h;$('rtlP').textContent=ac?A.brans_p:TR.p;$('rtlD').textContent=ac?A.ana_cta1:TR.d;
+  k.style.fontFamily=ac?'var(--wp--preset--font-family--arapca)':'';
+});
+})();
+</script>
+</body>
+</html>
