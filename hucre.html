@@ -1,0 +1,482 @@
+<!doctype html><html lang="tr" data-page="home"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><link rel="icon" type="image/png" href="data:image/png;base64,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">
+
+
+
+<title>Intrafarma</title>
+<link rel="stylesheet" href="assets/fonts.css?v=8bfe549d">
+<link rel="stylesheet" href="assets/app.css?v=5fb94dd0">
+<script>window.IF_BASE='';window.IF_IMG={"eksozom": "https://www.intrafarma.com.tr/wp-content/uploads/2026/07/eksozm-intrafarma--900x600.png", "regenflex-t-m": "media/urun/regenflex-t-m.webp", "regenflex-kit": "media/urun/regenflex-kit.webp", "milliexo": "media/urun/milliexo.webp", "amniongraft": "https://www.intrafarma.com.tr/wp-content/uploads/2023/08/amnigraft-900x600.png", "kondromembran": "https://www.intrafarma.com.tr/wp-content/uploads/2023/08/konrdroberman-highlight-image-900x600.jpg", "kondroblast": "https://www.intrafarma.com.tr/wp-content/uploads/2023/08/kondro.jpg", "mezenkimal-kok-hucre": "https://www.intrafarma.com.tr/wp-content/uploads/2023/08/MKH--900x600.jpg", "intra-prp": "https://www.intrafarma.com.tr/wp-content/uploads/2022/08/WhatsApp-Image-2022-06-29-at-10.09.23-900x600.jpeg", "well-prp": "https://www.intrafarma.com.tr/wp-content/uploads/2022/08/WELL-PRP-kutu-görseli-kapalı-Mayıs-2022-900x600.jpeg", "collygen": "https://www.intrafarma.com.tr/wp-content/uploads/2022/04/Portfolio-Instagram-Post-900x600.png", "arthrys-regain": "media/urun/arthrys-regain.webp", "sw-abmc": "https://www.intrafarma.com.tr/wp-content/uploads/2021/09/sw-900x600.jpg", "konted-us": "https://www.intrafarma.com.tr/wp-content/uploads/2021/09/konted-900x600.jpg", "lipocell-mini": "media/urun/lipocell-mini.webp", "milligraft": "https://www.intrafarma.com.tr/wp-content/uploads/2021/09/milligraft-900x600.jpg", "arthrys": "media/urun/arthrys.webp", "innprost": "https://www.intrafarma.com.tr/wp-content/uploads/2021/09/innprost-900x600.jpg", "innpeak": "https://www.intrafarma.com.tr/wp-content/uploads/2021/09/innpeak-900x600.jpg", "intra-type-ii": "media/urun/intra-type-ii.webp", "nemact": "media/urun/nemact.webp", "atrofit": "media/urun/atrofit.webp", "regenflex-starter": "media/urun/regenflex-starter.webp", "inartro": "media/urun/inartro.webp", "osblass-sase": "media/urun/osblass-sase.webp", "regenflex-bio-plus": "media/urun/regenflex-bio-plus.webp", "hip-safe": "https://www.intrafarma.com.tr/wp-content/uploads/2021/09/hipsafe-900x600.jpg", "easy-prp-kit": "https://www.intrafarma.com.tr/wp-content/uploads/2021/09/easyprp-900x600.jpg", "arthroplus-kit": "media/urun/arthroplus-kit.webp", "aurmag": "media/urun/aurmag.webp", "hyalint": "media/urun/hyalint.webp", "hyaluaura": "media/urun/hyaluaura.webp", "hyaluzen": "media/urun/hyaluzen.webp", "imag": "media/urun/imag.webp", "kaseon": "media/urun/kaseon.webp", "lipocell-mini-svf": "media/urun/lipocell-mini-svf.webp", "moveura": "media/urun/moveura.webp", "nemplus": "media/urun/nemplus.webp", "osblass": "media/urun/osblass.webp", "plusflex-kit": "media/urun/plusflex-kit.webp", "synchro-forte": "media/urun/synchro-forte.webp"};window.IF_CK={ga:"",ads:"",live:["intrafarma.com.tr","www.intrafarma.com.tr"],log:"",policy:"kvkk.html#cerez",simple:true};</script>
+</head><body>
+
+
+<div class="wrap home" id="top">
+  <div class="bar" hidden>
+    <div>
+      <h1>Intrafarma ana sayfa · pilot</h1>
+      <p>Prototip · v2 · video, kartlar, hücre, rakamlar, uzmanlık, ürünler, üretim, etkinlik, blog, kurul, SSS, ortaklar</p>
+    </div>
+    <div class="acts">
+      <button class="tb" id="replay" type="button">Baştan oynat</button>
+      <button class="tb" id="cmp" type="button">İki dünyayı karşılaştır</button>
+      <button class="tb" id="skip" type="button">Doğrudan Pro'ya geç</button>
+    </div>
+  </div>
+
+  <div class="site" id="site">
+    <header class="site-top">
+      <a class="logo-a" href="index.html" data-tl="pg_home"><span class="logo" aria-hidden="true"></span></a>
+      <nav class="pub-nav" id="pubNav" aria-label="Menü">
+        <a class="nv-home" href="index.html" data-t="pg_home"></a>
+        <div class="nv nv-mg nv-kur" data-sec="kurumsal"><a class="nv-t" href="hakkimizda.html" data-menu="kurumsal" data-t="n_kur"></a><button type="button" class="nv-tg" aria-expanded="false" aria-controls="mg-kurumsal"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="nv-m" id="mg-kurumsal"><div class="mg-in mg-kur mg-k1"><div class="mg-cols"><div class="mg-col"><a class="mg-l" href="hakkimizda.html" data-t="nv_hak"></a><a class="mg-l" href="hakkimizda.html#vizyon" data-t="nv_viz"></a><a class="mg-l" href="hakkimizda.html#degerler" data-t="nv_deg"></a><a class="mg-l" href="hakkimizda.html#is-ortaklari" data-t="nav_ort"></a><a class="mg-l" href="hakkimizda.html#kalite" data-t="nv_kal"></a></div></div><a class="mg-fig" href="hakkimizda.html" tabindex="-1" aria-hidden="true"><span class="mg-im" data-mgk="kurumsal"></span></a><a class="mg-all" href="hakkimizda.html"><span data-t="mg_all"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></div></div></div><div class="nv nv-mg" data-sec="uzmanlik"><a class="nv-t" href="uzmanlik.html" data-menu="uzmanlik" data-t="n_uzm"></a><button type="button" class="nv-tg" aria-expanded="false" aria-controls="mg-uzmanlik"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="nv-m" id="mg-uzmanlik"><div class="mg-in"><div class="mg-g" id="nvUa"></div><a class="mg-all" href="uzmanlik.html"><span data-t="mg_all"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></div></div></div><div class="nv nv-mg" data-sec="urunler"><a class="nv-t" href="urunler.html" data-menu="urunler" data-t="nav3"></a><button type="button" class="nv-tg" aria-expanded="false" aria-controls="mg-urunler"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="nv-m" id="mg-urunler"><div class="mg-in"><div class="mg-g" id="nvHp"></div><a class="mg-all" href="urunler.html"><span data-t="mg_all"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></div></div></div><div class="nv nv-mg" data-sec="bilim"><a class="nv-t" href="bilim.html" data-menu="bilim" data-t="n_bil"></a><button type="button" class="nv-tg" aria-expanded="false" aria-controls="mg-bilim"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="nv-m" id="mg-bilim"><div class="mg-in"><div class="mg-g"><a class="mg-c" href="bilim.html#kurul" data-mg="nav_kurul"><span class="mg-im" aria-hidden="true"></span><span class="mg-tx" data-t="nav_kurul"></span></a><a class="mg-c" href="bilim.html#yayinlar" data-mg="nv_yay"><span class="mg-im" aria-hidden="true"></span><span class="mg-tx" data-t="nv_yay"></span></a><a class="mg-c" href="bilim.html#sss" data-mg="ft_sss"><span class="mg-im" aria-hidden="true"></span><span class="mg-tx" data-t="ft_sss"></span></a></div><a class="mg-all" href="bilim.html"><span data-t="mg_all"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></div></div></div><div class="nv nv-mg" data-sec="uretim"><a class="nv-t" href="uretim.html" data-menu="uretim" data-t="nav_ozel"></a><button type="button" class="nv-tg" aria-expanded="false" aria-controls="mg-uretim"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="nv-m" id="mg-uretim"><div class="mg-in"><div class="mg-g"><a class="mg-c" href="uretim.html#gelistirme" data-mg="nv_ozc"><span class="mg-im" aria-hidden="true"></span><span class="mg-tx" data-t="nv_ozc"></span></a><a class="mg-c" href="uretim.html#isbirligi" data-mg="nv_ilk"><span class="mg-im" aria-hidden="true"></span><span class="mg-tx" data-t="nv_ilk"></span></a></div><a class="mg-all" href="uretim.html"><span data-t="mg_all"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></div></div></div><div class="nv nv-mg nv-kur nv-ct" data-sec="iletisim"><a class="nv-t" href="iletisim.html" data-menu="iletisim" data-t="nav5"></a><button type="button" class="nv-tg" aria-expanded="false" aria-controls="mg-iletisim"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div class="nv-m" id="mg-iletisim"><div class="mg-in mg-kur mg-ilt"><div class="mg-cols"><div class="mg-col"><a class="mg-l" href="iletisim.html" data-t="nv_bize"></a><a class="mg-l" href="iletisim.html#form" data-t="nv_talep"></a><a class="mg-l" href="iletisim.html#bayilik" data-t="nv_bay"></a><a class="mg-l" href="iletisim.html#yan-etki" data-t="nv_ae"></a></div><div class="mg-col"><a class="mg-h" href="guncel.html" data-t="nv_medya"></a><a class="mg-l" href="guncel.html#basinda-biz" data-t="nv_bas"></a><a class="mg-l" href="guncel.html#haberler" data-t="nv_hab"></a><a class="mg-l" href="guncel.html#videolar" data-t="nv_vid"></a></div></div><a class="mg-fig" href="iletisim.html" tabindex="-1" aria-hidden="true"><span class="mg-im" data-mgk="iletisim"></span></a><a class="mg-all" href="iletisim.html"><span data-t="mg_all"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></div></div></div><button type="button" class="nv-sr2" data-srch><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg><span data-t="srch"></span></button>
+        <button type="button" class="nv-hcp" data-gate data-t="hcp"></button><div class="lsw-m" role="group" data-tl="d_lang"><button type="button" data-lang="tr" lang="tr">TR</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="fr" lang="fr">FR</button><button type="button" data-lang="ar" lang="ar">AR</button><button type="button" data-lang="it" lang="it">IT</button><button type="button" data-lang="ru" lang="ru">RU</button></div>
+      </nav>
+      <div class="lang lg" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr" lang="tr">TR</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="fr" lang="fr">FR</button><button type="button" data-lang="ar" lang="ar">AR</button><button type="button" data-lang="it" lang="it">IT</button><button type="button" data-lang="ru" lang="ru">RU</button></div>
+      <select class="lang-sel lg" id="langSel2" aria-label="Dil / Language"><option value="tr" lang="tr">TR</option><option value="en" lang="en">EN</option><option value="es" lang="es">ES</option><option value="fr" lang="fr">FR</option><option value="ar" lang="ar">AR</option><option value="it" lang="it">IT</option><option value="ru" lang="ru">RU</option></select>
+      <div class="lsw" id="lsw"><button type="button" class="lsw-cur" id="lswCur" aria-haspopup="true" aria-expanded="false" data-tl="d_lang"><span id="lswCode">TR</span></button><div class="lsw-opts" id="lswOpts" role="group"><button type="button" data-lang="tr" lang="tr">TR</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="fr" lang="fr">FR</button><button type="button" data-lang="ar" lang="ar">AR</button><button type="button" data-lang="it" lang="it">IT</button><button type="button" data-lang="ru" lang="ru">RU</button></div></div>
+      <button class="hcp lg btn" type="button" data-gate data-t="hcp"></button>
+      <button type="button" class="nv-srch" id="nvSrch" data-tl="srch"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg></button>
+      <button class="nv-burger" id="nvBurger" type="button" aria-expanded="false" aria-controls="pubNav" data-tl="nav_menu"><svg class="m" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5.500h12M3 9h12M3 12.500h12"/></svg><svg class="x" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.500 4.500l9 9M13.500 4.500l-9 9"/></svg><span class="nb-o" data-t="nav_menu"></span><span class="nb-c" data-t="close"></span></button>
+    </header>
+
+    <div id="vHome">
+    <section class="vh" id="vh" aria-roledescription="slayt gösterisi" aria-label="Intrafarma">
+      <div class="vh-media" aria-hidden="true">
+        <video class="vh-v on" muted playsinline preload="none" poster="media/hero-bilim.jpg" data-cap="v_cap1"><source src="media/hero-bilim.mp4" type="video/mp4"></video>
+        <video class="vh-v" muted playsinline preload="none" poster="media/hero-laboratuvar.jpg" data-cap="v_cap2"><source src="media/hero-laboratuvar.mp4" type="video/mp4"></video>
+        <video class="vh-v" muted playsinline preload="none" poster="media/video/uretim-poster.jpg" data-cap="v_cap3" data-lv="uretim"><source src="media/video/uretim-loop.mp4" type="video/mp4"></video>
+        <video class="vh-v" muted playsinline preload="none" poster="media/hero-urun.jpg" data-cap="v_cap4"><source src="media/hero-urun.mp4" type="video/mp4"></video>
+        <video class="vh-v" muted playsinline preload="none" poster="media/video/premium-poster.jpg" data-cap="v_cap5" data-lv="premium" data-copy="kit"><source src="media/video/premium-loop.mp4" type="video/mp4"></video>
+      </div>
+      <div class="vh-veil" aria-hidden="true"></div>
+      <div class="vh-copy">
+        <p class="eyebrow" data-t="eyebrow"></p>
+        <h1 class="big" data-t="h"></h1>
+        <p class="lede" data-t="lede"></p>
+        <div class="btns">
+          <a class="b-pri" href="urunler.html"><span data-t="cta2"></span><span class="o"></span></a>
+        </div>
+      </div>
+      <div class="vh-copy vh-kit" aria-hidden="true"><p class="eyebrow" data-t="vk_ey"></p><p class="big vk-h" data-t="kb_slogan"></p><p class="lede" data-t="vk_p"></p><div class="btns"><a class="b-pri" href="urunler.html?eksen=hyaluronik-asitler&amp;alt=kas-iskelet-sistemi" tabindex="-1"><span data-t="vk_cta"></span><span class="o"></span></a></div></div>
+      <p class="vh-cap" aria-live="polite"><b id="vhNum">01 / 05</b><span id="vhCap"></span></p>
+      <div class="vh-ctl">
+        <button type="button" class="vh-arr" id="vhPrev" data-tl="v_prev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+        <div class="vh-dots" id="vhDots"></div>
+        <button type="button" class="vh-arr" id="vhNext" data-tl="v_next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        <button type="button" class="vh-pp" id="vhPP" data-tl="v_pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3v10M11 3v10"/><path class="i-play" d="M5 3v10l8-5z"/></svg></button>
+      </div>
+    </section>
+    <section class="hs ua" id="uzmanlik" aria-labelledby="uaH">
+      <div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="ua_ey"></p><h2 id="uaH" data-t="ua_h"></h2><p data-t="ua_p"></p></div>
+      <div class="ua-g" id="uaG"></div>
+    </section>
+    <div class="cell-sec band dark" id="hucre">
+      <div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="c_ey"></p><h2 data-t="c_h"></h2><p data-t="c_lede"></p></div>
+  <div class="cw">
+  <div class="stage" id="stage">
+    <div class="bg-pub" aria-hidden="true"></div>
+    <div class="bg-pro" id="bgPro" aria-hidden="true" hidden></div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="fb" aria-hidden="true"></div>
+
+    <section class="pub-ui" id="pub" aria-label="Intrafarma">
+      <header class="pub-top">
+        <span class="logo" role="img" aria-label="Intrafarma"></span>
+        <nav class="pub-nav"><a href="hakkimizda.html" data-t="nav1"></a><span data-t="nav2"></span><button type="button" class="nav-b" data-cat data-magnet data-t="nav3"></button><span data-t="nav4"></span><span data-t="nav5"></span></nav>
+        <div class="lang lg" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr" lang="tr">TR</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="fr" lang="fr">FR</button><button type="button" data-lang="ar" lang="ar">AR</button><button type="button" data-lang="it" lang="it">IT</button><button type="button" data-lang="ru" lang="ru">RU</button></div>
+        <select class="lang-sel lg" id="langSel" aria-label="Dil / Language"><option value="tr" lang="tr">TR</option><option value="en" lang="en">EN</option><option value="es" lang="es">ES</option><option value="fr" lang="fr">FR</option><option value="ar" lang="ar">AR</option><option value="it" lang="it">IT</option><option value="ru" lang="ru">RU</option></select>
+        <button class="hcp lg btn" type="button" data-gate data-magnet data-t="hcp"></button>
+      </header>
+      <div class="pub-hero">
+        <p class="eyebrow" data-t="c_ey"></p>
+        <h2 class="big" data-t="c_h"></h2>
+        <p class="lede" data-t="c_lede"></p>
+        <div class="btns">
+          <button class="b-pri" type="button" data-gate data-magnet><span data-t="cta1"></span><span class="o"></span></button>
+          <button class="b-tour" type="button" id="tourBtn"><svg class="i-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3.800v10.400L14.500 9z"/></svg><svg class="i-stop" viewBox="0 0 18 18" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="1.500"/></svg><span id="tourLbl"></span></button>
+        </div>
+      </div>
+      <div class="stats">
+        <div><b>06</b><span data-t="s1"></span></div>
+        <div><b>10</b><span data-t="s2"></span></div>
+        <div><b>07</b><span data-t="s3"></span></div>
+      </div>
+    </section>
+
+
+    <section class="pro" id="pro" aria-label="Intrafarma Pro" hidden>
+      <div class="pro-ui">
+        <header class="pro-top lg rv">
+          <div class="brand-pro"><button class="pro-home" id="proHome" type="button" data-tl="pro_site"><span class="logo" aria-hidden="true"></span></button><span class="pill">PRO</span></div>
+          <nav class="pro-nav" id="proNav"><button type="button" class="on" data-pv="home" data-t="pn1"></button><button type="button" data-pv="prod" data-t="pn2"></button><button type="button" data-pv="docs" data-t="pn3"></button><button type="button" data-pv="req" data-t="pn4"></button></nav>
+          <div class="who">
+            <span class="who-t"><span id="whoProf">Hekim · Türkiye</span><small data-t="via"></small></span>
+            <button class="ghost pro-out" id="logout" type="button" data-magnet><i aria-hidden="true">←</i><span data-t="pro_site"></span></button>
+          </div>
+        </header>
+        <div class="pro-hero">
+          <p class="eyebrow rv" style="--d:1" data-t="p_eyebrow"></p>
+          <h2 class="big rv" style="--d:2" data-t="p_h"></h2>
+          <p class="lede rv" style="--d:3" data-t="p_lede"></p>
+          <label class="search lg rv" style="--d:4" for="q">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" type="search" data-tp="p_search">
+            <kbd>⌘K</kbd>
+          </label>
+        </div>
+        <div class="kat-dl rv" style="--d:5" id="katDl"></div>
+          <div class="cards">
+          <button class="card rv" style="--d:5" type="button" data-k="k1t">
+            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7 15h10"/></svg></span>
+            <b data-t="k1t"></b><span class="m" data-t="k1m"></span><span class="ar">↗</span>
+          </button>
+          <button class="card rv" style="--d:6" type="button" data-k="k2t">
+            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+            <b data-t="k2t"></b><span class="m" data-t="k2m"></span><span class="ar">↗</span>
+          </button>
+          <button class="card rv" style="--d:7" type="button" data-k="k4t">
+            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5a2.5 2.5 0 0 0 0 5H20"/><path d="M9 8h7M9 12h5"/></svg></span>
+            <b data-t="k4t"></b><span class="m" data-t="k4m"></span><span class="ar">↗</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-labelledby="zTitle">
+        <button class="z-x ov-x lg btn" id="zClose" type="button" data-magnet><span data-t="close"></span><i aria-hidden="true">×</i></button>
+        <div class="z-in">
+          <div class="pstage">
+            <div class="pglow" aria-hidden="true"></div>
+            <div class="pshadow" aria-hidden="true"></div>
+            <canvas id="prodCv" aria-label="3D"></canvas>
+            <div class="ptl"><span class="gchip lg"><i class="dot"></i><span data-t="ps_model"></span></span><span class="phint" data-t="ps_hint"></span></div>
+            <div class="gseg lg pseg" id="pSeg" role="tablist"><span class="gseg-ind"></span><button type="button" class="on" data-v="0" data-t="ps_prod"></button><button type="button" data-v="1" data-t="ps_box"></button></div>
+            <button class="gbtn lg btn pspin" id="pSpin" type="button" aria-pressed="true" data-magnet>360°</button>
+          </div>
+          <div class="z-body">
+            <p class="eyebrow" id="zEyebrow"></p>
+            <h3 id="zTitle">Regenflex <span>32 mg</span></h3>
+            <p class="z-lede" data-t="z_lede"></p>
+            <span class="tag"><i></i><span data-t="z_tag"></span></span>
+            <div class="gseg lt" id="zTabs" role="tablist"><span class="gseg-ind"></span><button type="button" class="on" data-tab="0" data-t="tab1"></button><button type="button" data-tab="1" data-t="tab2"></button><button type="button" data-tab="2" data-t="tab3"></button></div>
+            <div>
+              <div class="tpane" data-pane="0">
+                <div class="tiles">
+                  <div class="tile"><span data-t="dt1"></span><b data-t="dd1"></b></div>
+                  <div class="tile"><span data-t="dt2"></span><b data-t="dd2"></b></div>
+                  <div class="tile acc"><span data-t="dt4"></span><b data-t="dd4"></b></div>
+                  <div class="tile"><span data-t="dt5"></span><b>TR · EN</b></div>
+                </div>
+              </div>
+              <div class="tpane" data-pane="1" hidden>
+                <ul class="docs">
+                  <li><span class="fi">PDF</span><div><b data-t="d1"></b><small data-t="d1m"></small></div><button class="gbtn lt" type="button" data-mailjump data-magnet data-t="d_get"></button></li>
+                  <li><span class="fi">PDF</span><div><b data-t="d2"></b><small data-t="d2m"></small></div><button class="gbtn lt" type="button" data-mailjump data-magnet data-t="d_get"></button></li>
+                  <li><span class="fi">PDF</span><div><b data-t="d3"></b><small data-t="d3m"></small></div><button class="gbtn lt" type="button" data-mailjump data-magnet data-t="d_get"></button></li>
+                </ul>
+              </div>
+              <div class="tpane" data-pane="2" hidden>
+                <div class="empty"><b data-t="pub_t"></b><p data-t="pub_b"></p><div class="sk"></div><div class="sk s2"></div><div class="sk s3"></div></div>
+              </div>
+            </div>
+            <form class="mailbox" id="mailForm" novalidate>
+              <h4 data-t="m_title"></h4>
+              <p data-t="m_body"></p>
+              <div class="mrow">
+                <input id="zEmail" type="email" autocomplete="off" data-tp="m_ph" aria-label="E-posta">
+                <button class="b-white" type="submit" data-magnet data-t="m_send"></button>
+              </div>
+              <label class="chk" for="zKvkk"><input type="checkbox" id="zKvkk"><span data-t="m_kvkk"></span></label>
+              <label class="chk" for="zNews"><input type="checkbox" id="zNews"><span data-t="m_news"></span></label>
+              <p class="err" id="mErr" role="alert"></p>
+              <p class="ok" id="mOk" hidden></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="anno" id="an1"><i></i><s></s><span></span></div>
+    <div class="anno" id="an2"><i></i><s></s><span></span></div>
+    <div class="anno l" id="an5"><i></i><s></s><span></span></div>
+    <div class="anno l" id="an6"><i></i><s></s><span></span></div>
+
+    <div class="divider" id="divider" hidden>
+      <span class="ln"></span>
+      <span class="hit" id="dHit"></span>
+      <span class="cmp-lab l" data-t="cmpL"></span>
+      <span class="cmp-lab r" data-t="cmpR"></span>
+      <button class="knob lg btn" id="knob" type="button" role="slider" aria-label="Karşılaştırma çizgisi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">⟷</button>
+    </div>
+
+
+    <div class="cat" id="cat" hidden role="dialog" aria-modal="true" aria-labelledby="catTitle">
+      <button class="cat-x ov-x" id="catClose" type="button" data-magnet><span data-t="close"></span><i aria-hidden="true">×</i></button>
+      <div class="cat-head" id="catHead">
+        <div class="cat-top">
+          <div><p class="eyebrow" data-t="cat_ey"></p><h3 id="catTitle" data-t="cat_t"></h3></div>
+          <label class="cat-search" for="catQ"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="catQ" type="search" autocomplete="off" data-tp="cat_q"></label>
+        </div>
+        <div class="cchips" id="catAx" role="group"></div>
+        <div class="cchips ca" id="catCa" role="group"></div>
+      </div>
+      <div class="cat-body" id="catBody"></div>
+    </div>
+    <div class="gate" id="gate" hidden>
+      <button class="g-x ov-x" id="gX" type="button"><span data-t="close"></span><i aria-hidden="true">×</i></button>
+      <form class="g-card lg thick" id="gForm" novalidate>
+        <div>
+          <div class="g-brand"><span class="logo" role="img" aria-label="Intrafarma"></span><span class="pill">PRO</span></div>
+          <p class="eyebrow" data-t="g_eyebrow"></p>
+          <h3 data-t="g_title"></h3>
+        </div>
+        <p class="g-body" data-t="g_body"></p>
+        <div>
+          <p class="g-lab" data-t="g_prof"></p>
+          <div class="chips" role="radiogroup">
+            <label class="chipr"><input type="radio" name="prof" value="p1"><span data-t="p1"></span></label>
+            <label class="chipr"><input type="radio" name="prof" value="p2"><span data-t="p2"></span></label>
+            <label class="chipr"><input type="radio" name="prof" value="p3"><span data-t="p3"></span></label>
+            <label class="chipr"><input type="radio" name="prof" value="p4"><span data-t="p4"></span></label>
+            <label class="chipr"><input type="radio" name="prof" value="p5"><span data-t="p5"></span></label>
+            <label class="chipr"><input type="radio" name="prof" value="p6"><span data-t="p6"></span></label>
+            <label class="chipr"><input type="radio" name="prof" value="p7"><span data-t="p7"></span></label>
+          </div>
+        </div>
+        <div>
+          <label class="g-lab" for="gCountry" data-t="g_country" style="display:block"></label>
+          <select class="sel" id="gCountry">
+            <option value="c1" data-t="c1"></option><option value="c2" data-t="c2"></option><option value="c3" data-t="c3"></option><option value="c4" data-t="c4"></option><option value="c5" data-t="c5"></option><option value="c6" data-t="c6"></option>
+          </select>
+        </div>
+        <label class="chk" for="gDecl"><input type="checkbox" id="gDecl"><span data-t="g_decl"></span></label>
+        <p class="err" id="gErr" role="alert"></p>
+        <div class="g-btns">
+          <button class="g-go" type="submit" data-magnet data-t="g_go"></button>
+          <button class="g-back" type="button" id="gBack" data-magnet data-t="g_back"></button>
+        </div>
+        <p class="note" data-t="g_note"></p>
+      </form>
+    </div>
+
+    <div class="lens" id="lens" aria-hidden="true"><div class="lens-in"><div class="lens-dom" id="lensDom"></div></div><span class="ct"></span></div>
+  </div>
+    <div class="oc-tabs" id="ocTabs"></div>
+    <div class="ocs" id="ocs">
+    <div class="oc l"><div class="oc-c" data-o="o_nuc" tabindex="0"><b><span class="oc-n">01</span><span data-t="o_nuc"></span></b><p data-t="ox_nuc"></p><i data-t="ot_nuc"></i></div><div class="oc-c" data-o="o_golgi" tabindex="0"><b><span class="oc-n">02</span><span data-t="o_golgi"></span></b><p data-t="ox_golgi"></p><i data-t="ot_golgi"></i></div><div class="oc-c" data-o="o_ecm" tabindex="0"><b><span class="oc-n">03</span><span data-t="o_ecm"></span></b><p data-t="ox_ecm"></p><i data-t="ot_ecm"></i></div></div>
+    <div class="oc r"><div class="oc-c" data-o="o_mito" tabindex="0"><b><span class="oc-n">04</span><span data-t="o_mito"></span></b><p data-t="ox_mito"></p><i data-t="ot_mito"></i></div><div class="oc-c" data-o="o_er" tabindex="0"><b><span class="oc-n">05</span><span data-t="o_er"></span></b><p data-t="ox_er"></p><i data-t="ot_er"></i></div><div class="oc-c" data-o="o_gf" tabindex="0"><b><span class="oc-n">06</span><span data-t="o_gf"></span></b><p data-t="ox_gf"></p><i data-t="ot_gf"></i></div></div>
+    </div>
+  </div>
+
+    </div>
+
+    
+    <section class="hs hp band tint" id="urunler" aria-labelledby="hpH">
+      <figure class="hp-f" data-rv="left">
+        <img src="media/gorsel/portfolio-regenflex-studio.jpg" alt="" loading="lazy" decoding="async">
+      </figure>
+      <div class="hp-t" data-rv="right">
+        <p class="eyebrow" data-t="hp_ey"></p><h2 id="hpH" data-t="hp_h"></h2><p class="hp-p" data-t="hp_p"></p>
+        <ol class="hp-l" id="hpL"></ol>
+        <a class="b-pri" href="urunler.html"><span data-t="hp_cta"></span><span class="o"></span></a>
+      </div>
+    </section>
+    <section class="hs st" aria-labelledby="stH">
+      <div class="st-in">
+        <div class="st-h" data-rv="rise"><p class="eyebrow" data-t="st_ey"></p><h2 id="stH" data-t="st_h"></h2></div>
+        <div class="st-g">
+          <div><b data-n="15">15</b><span data-t="st1"></span></div>
+          <div><b data-n="20" data-suf="+">20+</b><span data-t="st2"></span></div>
+          <div><b data-n="39" data-auto="urun">39</b><span data-t="st3"></span></div>
+          <div><b data-n="35" data-suf="+">35+</b><span data-t="st4"></span></div>
+          <div><b data-n="200" data-suf="+">200+</b><span data-t="st5"></span></div>
+        </div>
+      </div>
+      <div class="pt st-pt"><div class="pt-head"><p class="eyebrow" data-t="pt_ey"></p><h2 id="ptH" data-t="pt_h"></h2></div>
+      <div class="pt-row" id="ptRow"><div class="pt-track" id="ptTrack"></div></div>
+    </div>
+    </section>
+    <section class="hs kr" id="kurul-ozet" aria-labelledby="krH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="bk_ey"></p><h2 id="krH" data-t="kr_h"></h2><p data-t="kr_p"></p></div><div class="kr-g bk-g mk-bk" id="krG"></div><a class="hc-m kr-cta" href="bilim.html#kurul"><span data-t="kr_cta"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></section>
+    <section class="hs pl" id="ozel-uretim" aria-labelledby="plH"><div class="pl-in" data-rv="rise"><p class="pl-ey" data-t="pl_ey"></p><h2 id="plH"><span data-t="pl_h1"></span> <em data-t="pl_h2"></em></h2><p class="pl-p" data-t="pl_p"></p><a class="pl-cta" href="uretim.html#isbirligi"><span data-t="pl_cta"></span><i aria-hidden="true">→</i></a></div></section>
+    <section class="hs gn" hidden aria-labelledby="gnH">
+      <div class="hs-h row" data-rv="rise"><div><p class="eyebrow" data-t="gn_ey"></p><h2 id="gnH" data-t="gn_h"></h2></div><a class="b-link" href="guncel.html" data-t="gn_all"></a></div>
+      <div class="bl-g">
+        <article><div class="ph"><span class="bl-c" data-t="gn_ev"></span></div><p class="gn-d" data-t="ev_d"></p><h3 data-t="ev_t"></h3><p class="gn-m" data-t="ev_p"></p></article>
+        <article><div class="ph"><span class="bl-c" data-t="bl_c2"></span></div><h3 data-t="bl_t"></h3></article>
+        <article><div class="ph"><span class="bl-c" data-t="bl_c3"></span></div><h3 data-t="bl_t"></h3></article>
+      </div>
+    </section>
+    </div>
+
+    <div class="view" id="vUzmanlik" hidden>
+    <section class="pg band tint" aria-labelledby="uzH"><div class="pg-in" data-rv="rise"><p class="eyebrow" data-t="ua_ey"></p><h1 id="uzH" data-t="nav2"></h1><p data-t="ua_p"></p></div></section>
+    <section class="hs uz"><div class="ua-g uz-g" id="uzG"></div></section>
+    </div>
+    <div class="view" id="vUrunler" hidden>
+    <section class="pg band tint" aria-labelledby="ucH"><div class="pg-in" data-rv="rise"><p class="eyebrow" id="ucEy" data-t="hp_ey"></p><h1 id="ucH"></h1><p id="ucP" data-t="uc_p"></p></div></section>
+    <section class="hs uc" aria-labelledby="ucH">
+      <div class="uc-bar" id="ucBar">
+        <div class="uc-ax" id="ucAx" role="group"></div>
+        <label class="uc-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="ucQ" type="search" autocomplete="off" data-tp="cat_q"></label>
+      </div>
+      <div class="uc-ca" id="ucCa" role="group"></div>
+      <p class="uc-n" id="ucN" aria-live="polite"></p>
+      <div class="uc-g" id="ucG"></div>
+      <div class="uc-d" id="ucD" hidden></div>
+    </section>
+    </div>
+    <div class="view" id="vHakkimizda" hidden>
+    <section class="pg band tint" aria-labelledby="hkH"><div class="pg-in" data-rv="rise"><p class="eyebrow" data-t="hk_ey"></p><h1 id="hkH" data-t="nav1"></h1><p data-t="hk_lede"></p></div></section>
+    <section class="hs hk-pos" aria-labelledby="hkPosH"><div class="hk-pos-in"><div data-rv="rise"><p class="eyebrow" data-t="hk_pos_ey"></p><h2 id="hkPosH" data-t="hk_pos_h"></h2><p class="hk-lead" data-t="hk_pos_p"></p></div><figure class="hk-fig" data-rv="up"><img src="media/hero-bilim.jpg" alt="" loading="lazy" decoding="async"></figure></div></section>
+    <section class="hs hk-viz" id="vizyon" aria-labelledby="hkVizH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="hk_viz_ey"></p><h2 id="hkVizH" data-t="nv_viz"></h2></div><div class="hk-g2"><article data-rv="up"><h3 data-t="hk_vz"></h3><p data-t="hk_vzp"></p></article><article data-rv="up"><h3 data-t="hk_ms"></h3><p data-t="hk_msp"></p></article></div></section>
+    <section class="hs hk-val" id="degerler" aria-labelledby="hkValH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="hk_val_ey"></p><h2 id="hkValH" data-t="hk_val_h"></h2></div><div class="hk-g4"><article data-rv="up"><h3 data-t="hk_v1"></h3><p data-t="hk_v1p"></p></article><article data-rv="up"><h3 data-t="hk_v2"></h3><p data-t="hk_v2p"></p></article><article data-rv="up"><h3 data-t="hk_v3"></h3><p data-t="hk_v3p"></p></article><article data-rv="up"><h3 data-t="hk_v4"></h3><p data-t="hk_v4p"></p></article></div></section>
+    <section class="hs hk-how band tint" aria-labelledby="hkHowH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="hk_how_ey"></p><h2 id="hkHowH" data-t="hk_how_h"></h2></div><ol class="hk-steps"><li data-rv="up"><i>01</i><h3 data-t="hk_s1"></h3><p data-t="hk_s1p"></p></li><li data-rv="up"><i>02</i><h3 data-t="hk_s2"></h3><p data-t="hk_s2p"></p></li><li data-rv="up"><i>03</i><h3 data-t="hk_s3"></h3><p data-t="hk_s3p"></p></li><li data-rv="up"><i>04</i><h3 data-t="hk_s4"></h3><p data-t="hk_s4p"></p></li></ol></section>
+    <section class="hs hk-kal" id="kalite" aria-labelledby="hkKalH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="hk_kal_ey"></p><h2 id="hkKalH" data-t="nv_kal"></h2></div><div class="hk-kal-b" data-rv="up"><p data-t="hk_kalp"></p><ul class="hk-kal-l"><li data-t="hk_k1"></li><li data-t="hk_k2"></li><li data-t="hk_k3"></li><li data-t="hk_k4"></li></ul></div><div class="hk-cert" data-rv="up"><h3 data-t="cert_h"></h3><div class="soon-g cert-g" aria-hidden="true"><div class="soon-c"><span class="soon-im"><em data-t="cert_c"></em></span><i></i><i class="s"></i></div><div class="soon-c"><span class="soon-im"><em data-t="cert_c"></em></span><i></i><i class="s"></i></div><div class="soon-c"><span class="soon-im"><em data-t="cert_c"></em></span><i></i><i class="s"></i></div><div class="soon-c"><span class="soon-im"><em data-t="cert_c"></em></span><i></i><i class="s"></i></div></div><p class="soon-n" data-t="cert_n"></p></div></section>
+    <section class="hs hk-pt" id="is-ortaklari" aria-labelledby="hkPtH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="pt_ey"></p><h2 id="hkPtH" data-t="pt_h"></h2></div><div class="hk-ptg" id="hkPt"></div></section>
+    <section class="hs hk-med" aria-labelledby="hkMedH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="hk_med_ey"></p><h2 id="hkMedH" data-t="hk_med_h"></h2></div><p class="pend-card"><i aria-hidden="true"></i><span data-t="pend"></span></p></section>
+    <section class="hs hk-end" aria-labelledby="hkEndH"><h2 class="vh-hid" id="hkEndH" data-t="hk_end_h"></h2><div class="hk-end-g"><a class="hk-card" href="iletisim.html"><b data-t="nav5"></b><span data-t="hk_c1p"></span><i aria-hidden="true">→</i></a><button class="hk-card" type="button" data-gate><b data-t="hcp"></b><span data-t="hk_c2p"></span><i aria-hidden="true">→</i></button></div></section>
+    </div>
+    <div class="view" id="vAlan" hidden>
+    <section class="pg band ice" aria-labelledby="alH"><div class="pg-in" data-rv="rise"><a class="pg-back" href="uzmanlik.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span data-t="nav2"></span></a><p class="eyebrow" data-t="al_ey"></p><h1 id="alH"></h1><p data-t="ua_p"></p></div></section>
+    <section class="hs al">
+      <div><h2 data-t="al_prod"></h2><div class="al-g" id="alG"></div>
+        </div>
+      <aside class="al-side"><h3 data-t="al_other"></h3><div id="alO"></div></aside>
+    </section><section class="hs hk-how band tint al-how" aria-labelledby="alHowH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="hk_how_ey"></p><h2 id="alHowH" data-t="hk_how_h"></h2></div><ol class="hk-steps"><li data-rv="up"><i>01</i><h3 data-t="hk_s1"></h3><p data-t="hk_s1p"></p></li><li data-rv="up"><i>02</i><h3 data-t="hk_s2"></h3><p data-t="hk_s2p"></p></li><li data-rv="up"><i>03</i><h3 data-t="hk_s3"></h3><p data-t="hk_s3p"></p></li><li data-rv="up"><i>04</i><h3 data-t="hk_s4"></h3><p data-t="hk_s4p"></p></li></ol></section><section class="hs fq al-fq" aria-labelledby="alFqH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="fq_ey"></p><h2 id="alFqH" data-t="ft_sss"></h2></div><div class="fq-l"><details><summary data-t="fq1"></summary><p data-t="fq_a"></p></details><details><summary data-t="fq4"></summary><p data-t="fq_a"></p></details></div></section><section class="hs al-end" aria-labelledby="alEndH"><div class="al-end-in" data-rv="up"><div><h2 id="alEndH" data-t="al_pro"></h2><p data-t="al_pro_p"></p></div><button class="b-pri" type="button" data-gate><span data-t="cta1"></span><span class="o"></span></button></div></section>
+    </div>
+
+    <div class="view" id="vYasal" hidden lang="tr">
+<section class="pg band ice" aria-labelledby="ysH"><div class="pg-in" data-rv="rise"><p class="eyebrow">/ KVKK</p><h1 id="ysH">Aydınlatma metni ve çerez politikası</h1><p>www.intrafarma.com.tr internet sitesinde kişisel verilerinizin nasıl işlendiği ve hangi çerezlerin kullanıldığı.</p><p class="ys-lang" data-t="ys_lang"></p></div></section>
+<section class="hs ys">
+<nav class="ys-toc" aria-label="İçindekiler"><b>İçindekiler</b></nav>
+<div class="ys-doc"><!--YS-->
+<article id="aydinlatma" aria-labelledby="ysA">
+<h2 id="ysA" data-toc="Aydınlatma metni">İntrafarma İnternet Sitesi Kişisel Verilerin Korunması Aydınlatma Metni</h2>
+<p class="ys-lede">Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (“Kanun”) 10. maddesi uyarınca, www.intrafarma.com.tr internet sitesini kullanan ve sitedeki formları dolduran kişileri bilgilendirmek için hazırlanmıştır.</p>
+<h3 id="ys-1">1. Veri sorumlusu</h3>
+<dl class="ys-dl"><div><dt>Şirket</dt><dd>İntrafarma İlaç Sanayi Ticaret Limited Şirketi</dd></div><div><dt>Adres</dt><dd>Barış Mah. Necip Fazıl Kısakürek Sok. C Blok No: 1 İç Kapı No: 7 Beylikdüzü / İstanbul</dd></div><div><dt>E-posta</dt><dd><a href="mailto:info@intrafarma.com.tr">info@intrafarma.com.tr</a></dd></div><div><dt>KEP</dt><dd>intafarmailac@hs01.kep.tr</dd></div></dl>
+<h3 id="ys-2">2. Hangi kişisel verileri işliyoruz</h3>
+<ul><li><b>Talep formları</b> (numune, belge, fiyat teklifi, bilgi): ad soyad, kurum, unvan, telefon, e-posta adresi, talep edilen ürün ve not alanına yazdıklarınız.</li><li><b>Sağlık çalışanı alanı:</b> girişte seçtiğiniz meslek ve ülke kaydedilmez; yalnızca bu alandan bir talep gönderirseniz talebinize eklenir.</li><li><b>Site kullanımı:</b> IP adresi, tarayıcı ve cihaz bilgisi, ziyaret tarihi ve saati (sunucu kayıtları); çerez tercihiniz.</li></ul>
+<p class="ys-note">Sitede sağlık verisi toplayan bir form bulunmaz. Ürün güvenliği ve yan etki bildirimleri yalnızca <a href="mailto:info@intrafarma.com.tr">info@intrafarma.com.tr</a> adresinden ve <a href="tel:+902124385760">0 (212) 438 57 60</a> numarasından alınır.</p>
+<h3 id="ys-3">3. Amaçlar ve hukuki sebepler</h3>
+<div class="ys-tw"><table><thead><tr><th>Amaç</th><th>Hukuki sebep (Kanun m. 5/2)</th></tr></thead><tbody>
+<tr><td>Numune, belge, teklif ve bilgi taleplerinizi yanıtlamak, sizinle iletişime geçmek</td><td>(c) Bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması</td></tr>
+<tr><td>Talep kayıtlarını tutmak, olası uyuşmazlıklarda kullanmak</td><td>(e) Bir hakkın tesisi, kullanılması veya korunması için zorunlu olması</td></tr>
+<tr><td>Sitenin güvenliğini sağlamak, teknik sorunları gidermek</td><td>(f) Temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaatimiz</td></tr>
+<tr><td>Çerez tercihinizi ve dil seçiminizi hatırlamak</td><td>(f) Meşru menfaat</td></tr>
+<tr><td>Yetkili kurumların yasal taleplerini karşılamak</td><td>(ç) Hukuki yükümlülüğümüzü yerine getirmek</td></tr>
+</tbody></table></div>
+<h3 id="ys-4">4. Verileri nasıl topluyoruz</h3>
+<p>Kişisel verileriniz, sitedeki formlar ve çerezler ile sunucu kayıtları aracılığıyla elektronik ortamda toplanır.</p>
+<h3 id="ys-5">5. Kimlere aktarıyoruz</h3>
+<p>Verileriniz yalnızca yukarıdaki amaçlar için ve gerektiği kadar şu taraflarla paylaşılır: sitenin barındırma hizmeti sağlayıcısı İntrafarma İlaç Sanayi Ticaret Limited Şirketi, e-posta hizmeti sağlayıcımız S Grup Komünikasyon Bilgisayar ve Güvenlik Tic. Ltd. Şti. ve talep hâlinde yetkili kamu kurum ve kuruluşları.</p>
+<p>Kişisel verileriniz yurt dışına aktarılmaz.</p>
+<h3 id="ys-6">6. Ne kadar süre saklıyoruz</h3>
+<p>Talep formu verileri talebin sonuçlanmasından itibaren 2 yıl, sunucu kayıtları 2 yıl saklanır; süre dolunca silinir ya da anonim hâle getirilir.</p>
+<h3 id="ys-7">7. Haklarınız</h3>
+<p>Kanun’un 11. maddesi uyarınca; verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi isteme, amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı kişileri bilme, eksik ya da yanlışsa düzeltilmesini, Kanun’daki şartlar oluşmuşsa silinmesini isteme, bu işlemlerin aktarıldığı kişilere bildirilmesini isteme, otomatik sistemlerle analiz sonucu aleyhinize bir sonuca itiraz etme ve kanuna aykırı işleme nedeniyle zararınızın giderilmesini talep etme haklarına sahipsiniz.</p>
+<p>Başvurunuzu yazılı olarak Barış Mah. Necip Fazıl Kısakürek Sok. C Blok No: 1 İç Kapı No: 7 Beylikdüzü / İstanbul adresine, KEP ile intafarmailac@hs01.kep.tr adresine ya da sistemimizde kayıtlı e-posta adresinizden <a href="mailto:info@intrafarma.com.tr">info@intrafarma.com.tr</a> adresine iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır.</p>
+<p class="ys-date">Son güncelleme: 19.11.2026</p>
+</article>
+<article id="cerez" aria-labelledby="ysC">
+<h2 id="ysC" data-toc="Çerez politikası">İntrafarma İnternet Sitesi Çerez Politikası</h2>
+<p class="ys-lede">Çerezler, siteyi ziyaret ettiğinizde tarayıcınıza kaydedilen küçük metin dosyalarıdır. Bu sitede yalnızca sitenin çalışması için gerekli çerezler kullanılır; reklam, ölçüm ya da sizi başka sitelerde izleyen çerez kullanılmaz.</p>
+<div class="ys-tw"><table><thead><tr><th>Ad</th><th>Ne işe yarar</th><th>Süre</th></tr></thead><tbody>
+<tr><td><code>if_consent</code></td><td>Çerez bildirimini gördüğünüzü hatırlar; bildirim her sayfada tekrar çıkmaz</td><td>180 gün</td></tr>
+<tr><td><code>if_lang</code></td><td>Seçtiğiniz dili hatırlar (tarayıcı depolaması)</td><td>Siz silene kadar</td></tr>
+<tr><td><code>wordpress_*</code>, <code>wp-settings-*</code></td><td>Yalnızca site yönetici paneline giriş yapan çalışanlarda oluşur</td><td>Oturum / 1 yıl</td></tr>
+</tbody></table></div>
+<h3>Videolar</h3>
+<p>Sitedeki YouTube ve Vimeo videoları siz “Videoyu oynat” düğmesine basana kadar yüklenmez. Bastığınızda video, ilgili platformun sunucularından oynatılır ve o platformun kendi çerez ve gizlilik kuralları geçerli olur.</p>
+<h3>Çerezleri nasıl yönetirsiniz</h3>
+<p>Tarayıcınızın ayarlarından çerezleri silebilir ya da engelleyebilirsiniz. Gerekli çerezleri engellerseniz sitenin bazı bölümleri düzgün çalışmayabilir.</p>
+<p class="ys-date">Son güncelleme: 19.11.2026</p>
+</article>
+<!--/YS--></div>
+</section>
+</div>
+
+<div class="view" id="vUretim" hidden>
+    <section class="pg band ice" aria-labelledby="urH"><div class="pg-in" data-rv="rise"><a class="pg-back" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span data-t="pg_home"></span></a><p class="eyebrow" data-t="lb_ey"></p><h1 id="urH" data-t="lb_h"></h1><p data-t="lb_p"></p><div class="pg-act"><a class="hc-m" href="iletisim.html"><span data-t="lb_cta"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></a></div></div></section>
+    <section class="pg-sec">
+      <div class="ur-g" id="gelistirme"><article data-rv="up"><i>01</i><h3 data-t="ur1"></h3><p data-t="ur_ph"></p></article><article data-rv="up"><i>02</i><h3 data-t="ur2"></h3><p data-t="ur_ph"></p></article><article data-rv="up"><i>03</i><h3 data-t="ur3"></h3><p data-t="ur_ph"></p></article></div>
+      <div class="ur-f" id="surec"><img data-rv="up" src="media/gorsel/regenyal-equipe.jpg" alt="Regenyal Laboratories, İtalya — tesis" width="1200" height="749" loading="lazy" decoding="async"><img data-rv="up" src="media/gorsel/regenyal-laboratuvar.jpg" alt="Regenyal laboratuvarında üretim" width="1200" height="714" loading="lazy" decoding="async"><img data-rv="up" src="media/gorsel/regenyal-siringhe.jpg" alt="Regenyal ürünlerinin yakın planı" width="1200" height="889" loading="lazy" decoding="async"></div>
+      <p class="ur-cap" data-t="lb_cap"></p>
+    <section class="if-fm" id="isbirligi" aria-labelledby="isbH"><div class="if-fm-h"><h2 id="isbH" data-t="isb_h"></h2><p data-t="isb_p"></p></div><form class="if-fm-f" data-tur="isbirligi" novalidate><label class="fld2"><span class="lb"><span data-t="f_firma"></span><i class="rq" aria-hidden="true">*</i></span><input name="kurum" type="text" required aria-required="true" autocomplete="organization"></label><label class="fld2"><span class="lb"><span data-t="f_ad"></span><i class="rq" aria-hidden="true">*</i></span><input name="ad" type="text" required aria-required="true" autocomplete="name"></label><label class="fld2"><span class="lb"><span data-t="rq_mail"></span><i class="rq" aria-hidden="true">*</i></span><input name="eposta" type="email" required aria-required="true" autocomplete="email" autocapitalize="off" spellcheck="false"></label><label class="fld2"><span class="lb"><span data-t="f_tel"></span><i class="op" data-t="f_opt"></i></span><input name="tel" type="tel" autocomplete="tel"></label><label class="fld2 full"><span class="lb"><span data-t="f_not"></span><i class="op" data-t="f_opt"></i></span><textarea name="not" rows="4"></textarea></label><input name="web" type="text" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><label class="chk full"><input type="checkbox" name="onay"><span data-t="rq_kvkk"></span></label><p class="f-pr full" data-t="f_pr"></p><div class="full if-fm-a"><button class="b-pri" type="submit"><span data-t="f_send"></span><span class="o"></span></button><p class="if-fm-m" role="status"></p></div></form></section></section>
+    </div>
+
+    <div class="view" id="vIletisim" hidden>
+    <section class="pg band ice" aria-labelledby="ilH"><div class="pg-in" data-rv="rise"><a class="pg-back" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span data-t="pg_home"></span></a><p class="eyebrow">/ <span data-t="nav5"></span></p><h1 id="ilH" data-t="nav5"></h1><p data-t="pgi_p"></p></div></section>
+    <section class="pg-sec">
+      <div class="il-g"><div data-rv="up"><h3 data-t="il_a"></h3><p data-t="il_av"></p></div><div data-rv="up"><h3 data-t="il_t"></h3><p data-t="il_tv"></p></div><div data-rv="up"><h3 data-t="il_m"></h3><p data-t="il_mv"></p></div></div>
+      <div class="il-soc">
+        <a href="https://www.instagram.com/intrafarma.official/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21 8.2c-.1-1.4-.4-2.700-1.400-3.700S17.300 3.100 15.800 3C14.400 2.900 9.600 2.900 8.200 3 6.700 3.100 5.400 3.400 4.400 4.400S3.100 6.700 3 8.200c-.1 1.400-.1 6.200 0 7.600.1 1.500.4 2.800 1.400 3.800s2.300 1.300 3.800 1.400c1.400.1 6.200.1 7.600 0 1.500-.1 2.800-.4 3.800-1.400s1.300-2.300 1.400-3.800c.1-1.400.1-6.200 0-7.600zm-2 9.100a3 3 0 0 1-1.700 1.700c-1.200.5-4 .4-5.300.4s-4.100.1-5.300-.4A3 3 0 0 1 5 17.300c-.5-1.200-.4-4-.4-5.300s-.1-4.100.4-5.300A3 3 0 0 1 6.700 5c1.200-.5 4-.4 5.300-.4s4.100-.1 5.300.4A3 3 0 0 1 19 6.700c.5 1.200.4 4 .4 5.300s.1 4.100-.4 5.300z"/></svg><span>Instagram</span></a>
+        <a href="https://www.facebook.com/intrafarma.com.tr/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 21v-7.500h2.500l.4-3h-2.900V8.600c0-.9.200-1.500 1.500-1.500h1.500V4.400c-.3 0-1.200-.1-2.200-.1-2.200 0-3.800 1.400-3.800 3.900v2.300H8v3h2.500V21z"/></svg><span>Facebook</span></a>
+        <a href="https://www.linkedin.com/company/intrafarma-ila-/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.900 8.700H4V20h2.900zM5.500 4a1.700 1.700 0 1 0 0 3.400A1.700 1.700 0 0 0 5.500 4zM20 13.500c0-3.300-1.800-5-4.200-5-1.700 0-2.500.9-3 1.600V8.700H10V20h2.900v-6.100c0-1.500.5-2.700 2-2.700s2.200 1.100 2.200 2.700V20H20z"/></svg><span>LinkedIn</span></a>
+        <a href="https://www.youtube.com/@intrafarmasaglik" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.600 7.800a2.500 2.500 0 0 0-1.800-1.800C18.200 5.600 12 5.600 12 5.600s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.800C2 9.400 2 12 2 12s0 2.600.4 4.200a2.500 2.500 0 0 0 1.800 1.800c1.600.4 7.800.4 7.800.4s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.200.4-4.200s0-2.600-.4-4.200zM10 15V9l5.200 3z"/></svg><span>YouTube</span></a>
+      </div>
+    <section class="if-fm" id="form" aria-labelledby="ilfH"><div class="if-fm-h"><h2 id="ilfH" data-t="ilf_h"></h2><p data-t="ilf_p"></p></div><form class="if-fm-f" data-tur="bilgi" novalidate><label class="fld2"><span class="lb"><span data-t="f_ad"></span><i class="rq" aria-hidden="true">*</i></span><input name="ad" type="text" required aria-required="true" autocomplete="name"></label><label class="fld2"><span class="lb"><span data-t="f_kurum"></span><i class="op" data-t="f_opt"></i></span><input name="kurum" type="text" autocomplete="organization"></label><label class="fld2"><span class="lb"><span data-t="rq_mail"></span><i class="rq" aria-hidden="true">*</i></span><input name="eposta" type="email" required aria-required="true" autocomplete="email" autocapitalize="off" spellcheck="false"></label><label class="fld2"><span class="lb"><span data-t="f_tel"></span><i class="op" data-t="f_opt"></i></span><input name="tel" type="tel" autocomplete="tel"></label><label class="fld2 full"><span class="lb"><span data-t="f_not"></span><i class="op" data-t="f_opt"></i></span><textarea name="not" rows="4"></textarea></label><input name="web" type="text" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><label class="chk full"><input type="checkbox" name="onay"><span data-t="rq_kvkk"></span></label><p class="f-pr full" data-t="f_pr"></p><div class="full if-fm-a"><button class="b-pri" type="submit"><span data-t="f_send"></span><span class="o"></span></button><p class="if-fm-m" role="status"></p></div></form></section><section class="if-fm" id="bayilik" aria-labelledby="bayH"><div class="if-fm-h"><h2 id="bayH" data-t="bay_h"></h2><p data-t="bay_p"></p></div><form class="if-fm-f" data-tur="bayilik" novalidate><label class="fld2"><span class="lb"><span data-t="f_firma"></span><i class="rq" aria-hidden="true">*</i></span><input name="kurum" type="text" required aria-required="true" autocomplete="organization"></label><label class="fld2"><span class="lb"><span data-t="f_ad"></span><i class="rq" aria-hidden="true">*</i></span><input name="ad" type="text" required aria-required="true" autocomplete="name"></label><label class="fld2"><span class="lb"><span data-t="rq_mail"></span><i class="rq" aria-hidden="true">*</i></span><input name="eposta" type="email" required aria-required="true" autocomplete="email" autocapitalize="off" spellcheck="false"></label><label class="fld2"><span class="lb"><span data-t="f_tel"></span><i class="rq" aria-hidden="true">*</i></span><input name="tel" type="tel" required aria-required="true" autocomplete="tel"></label><label class="fld2 full"><span class="lb"><span data-t="f_not"></span><i class="op" data-t="f_opt"></i></span><textarea name="not" rows="4"></textarea></label><input name="web" type="text" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><label class="chk full"><input type="checkbox" name="onay"><span data-t="rq_kvkk"></span></label><p class="f-pr full" data-t="f_pr"></p><div class="full if-fm-a"><button class="b-pri" type="submit"><span data-t="f_send"></span><span class="o"></span></button><p class="if-fm-m" role="status"></p></div></form></section><section class="if-fm ae" id="yan-etki" aria-labelledby="yanH"><div class="if-fm-h"><h2 id="yanH" data-t="yan_h"></h2><p data-t="yan_p2"></p></div><div class="ae-ch"><a class="ae-c" href="tel:+902124385760"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2 1a11 11 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><small data-t="f_tel"></small><b>0 (212) 438 57 60</b></span></a><a class="ae-c" href="mailto:info@intrafarma.com.tr?subject=%C3%9Cr%C3%BCn%20g%C3%BCvenli%C4%9Fi%20bildirimi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small data-t="rq_mail"></small><b>info@intrafarma.com.tr</b></span></a></div><p class="ae-list" data-t="yan_bil"></p><p class="f-note" data-t="yan_note"></p></section></section>
+    </div>
+
+    <div class="view" id="vBilim" hidden>
+    <section class="pg band ice" aria-labelledby="pgbH"><div class="pg-in" data-rv="rise"><a class="pg-back" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span data-t="pg_home"></span></a><p class="eyebrow" data-t="pgb_ey"></p><h1 id="pgbH" data-t="pgb_h"></h1><p data-t="pgb_p"></p><nav class="sub" aria-label="Bilim"><a href="index.html#hucre" data-t="nav_cell"></a><a href="#kurul" data-t="nav_kurul"></a><a href="#sss" data-t="ft_sss"></a></nav></div></section>
+    <section class="hs bk" id="kurul" aria-labelledby="bkH">
+      <div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="bk_ey"></p><h2 id="bkH" data-t="bk_h"></h2></div>
+      <p class="pend-card"><i aria-hidden="true"></i><span data-t="bk_soon"></span></p>
+    </section>
+    <div id="yayinlar"><section class="hs bl" id="blog" data-k="bl" aria-labelledby="blH">
+      <div class="hs-h row" data-rv="rise"><div><p class="eyebrow" data-t="bl_ey"></p><h2 id="blH" data-t="bl_h"></h2></div></div>
+      <p class="pend-card"><i aria-hidden="true"></i><span data-t="bl_soon"></span></p>
+    </section></div>
+    <section class="hs fq" id="sss" aria-labelledby="fqH">
+      <div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="fq_ey"></p><h2 id="fqH" data-t="fq_h"></h2></div>
+      <div class="fq-l">
+        <details><summary data-t="fq1"></summary><p data-t="fq_a"></p></details>
+        <details><summary data-t="fq2"></summary><p data-t="fq_a"></p></details>
+        <details><summary data-t="fq4"></summary><p data-t="fq_a"></p></details>
+      </div>
+    </section>
+    </div>
+
+    <div class="view" id="vGuncel" hidden>
+    <section class="pg band ice" aria-labelledby="pggH"><div class="pg-in" data-rv="rise"><a class="pg-back" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span data-t="pg_home"></span></a><p class="eyebrow" data-t="pgg_ey"></p><h1 id="pggH" data-t="pgg_h"></h1><p data-t="pgg_p"></p><div class="sub" id="gnF" role="group" hidden><button type="button" data-f="all" aria-pressed="true" data-t="cat_all"></button><button type="button" data-f="ev" aria-pressed="false" data-t="gn_ev"></button><button type="button" data-f="c1" aria-pressed="false" data-t="bl_c1"></button><button type="button" data-f="c2" aria-pressed="false" data-t="bl_c2"></button><button type="button" data-f="c3" aria-pressed="false" data-t="bl_c3"></button></div></div></section>
+    <section class="hs bs" id="basinda-biz" aria-labelledby="bsH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="bs_ey"></p><h2 id="bsH" data-t="nv_bas"></h2></div><p class="pend-card"><i aria-hidden="true"></i><span data-t="bs_soon"></span></p></section>
+    <section class="hs hb" id="haberler" aria-labelledby="hbH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="hb_ey"></p><h2 id="hbH" data-t="nv_hab"></h2></div><p class="pend-card"><i aria-hidden="true"></i><span data-t="hb_soon"></span></p></section>
+    <section class="hs vd" id="videolar" aria-labelledby="vdH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="vd_ey"></p><h2 id="vdH" data-t="nv_vid"></h2></div><p class="pend-card"><i aria-hidden="true"></i><span data-t="vd_soon"></span></p></section>
+    <section class="hs ev" id="etkinlikler" data-k="ev" aria-labelledby="evH">
+      <div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="ev_ey"></p><h2 id="evH" data-t="ev_h"></h2></div>
+      <p class="pend-card"><i aria-hidden="true"></i><span data-t="ev_soon"></span></p>
+    </section>
+    <section class="hs dy" id="duyurular" aria-labelledby="dyH"><div class="hs-h" data-rv="rise"><p class="eyebrow" data-t="dy_ey"></p><h2 id="dyH" data-t="nv_duy"></h2></div><p class="pend-card"><i aria-hidden="true"></i><span data-t="dy_soon"></span></p></section>
+    
+    </div>
+
+    
+  </div>
+
+  <footer class="site-foot" id="site-foot">
+    <div class="sf-top">
+      <div class="sf-brand"><a class="logo-a" href="index.html" data-tl="pg_home"><span class="logo" aria-hidden="true"></span></a><p data-t="ft_tag"></p></div>
+      <nav class="sf-col" aria-labelledby="sfM"><h4 id="sfM" data-t="ft_menu"></h4><a href="index.html" data-t="pg_home"></a><a href="hakkimizda.html" data-t="nav1"></a><a href="uzmanlik.html" data-t="nav2"></a><a href="urunler.html" data-t="nav3"></a><a href="bilim.html" data-t="nav4"></a><a href="bilim.html#sss" data-t="ft_sss"></a><a href="uretim.html" data-t="nav_ur"></a><a href="guncel.html" data-t="nav6"></a><a href="iletisim.html" data-t="nav5"></a><button type="button" data-gate data-t="hcp"></button></nav>
+      <nav class="sf-col" aria-labelledby="sfL"><h4 id="sfL" data-t="ft_legal"></h4><a href="kvkk.html" data-t="ft_kvkk"></a><a href="kvkk.html#cerez" data-t="ft_cookie"></a><a href="iletisim.html#yan-etki" data-t="ft_ae"></a></nav>
+      <div class="sf-col"><h4 data-t="ft_follow"></h4><div class="sf-soc">
+        <a href="https://www.instagram.com/intrafarma.official/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21 8.2c-.1-1.4-.4-2.700-1.400-3.700S17.300 3.100 15.800 3C14.400 2.900 9.600 2.900 8.200 3 6.700 3.100 5.400 3.400 4.400 4.400S3.100 6.700 3 8.200c-.1 1.400-.1 6.200 0 7.600.1 1.500.4 2.800 1.400 3.800s2.300 1.300 3.800 1.400c1.400.1 6.200.1 7.600 0 1.500-.1 2.800-.4 3.800-1.400s1.300-2.300 1.400-3.800c.1-1.400.1-6.200 0-7.600zm-2 9.100a3 3 0 0 1-1.700 1.700c-1.200.5-4 .4-5.300.4s-4.100.1-5.300-.4A3 3 0 0 1 5 17.300c-.5-1.200-.4-4-.4-5.300s-.1-4.100.4-5.300A3 3 0 0 1 6.700 5c1.200-.5 4-.4 5.300-.4s4.100-.1 5.300.4A3 3 0 0 1 19 6.700c.5 1.200.4 4 .4 5.300s.1 4.100-.4 5.300z"/></svg></a>
+        <a href="https://www.facebook.com/intrafarma.com.tr/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 21v-7.500h2.500l.4-3h-2.900V8.600c0-.9.200-1.500 1.500-1.500h1.500V4.400c-.3 0-1.200-.1-2.200-.1-2.200 0-3.800 1.400-3.800 3.900v2.300H8v3h2.500V21z"/></svg></a>
+        <a href="https://www.linkedin.com/company/intrafarma-ila-/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.900 8.700H4V20h2.900zM5.500 4a1.700 1.700 0 1 0 0 3.400A1.700 1.700 0 0 0 5.500 4zM20 13.500c0-3.300-1.800-5-4.200-5-1.700 0-2.500.9-3 1.600V8.700H10V20h2.900v-6.100c0-1.500.5-2.700 2-2.700s2.200 1.100 2.200 2.700V20H20z"/></svg></a>
+        <a href="https://www.youtube.com/@intrafarmasaglik" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.600 7.800a2.500 2.500 0 0 0-1.800-1.800C18.200 5.600 12 5.600 12 5.600s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.800C2 9.400 2 12 2 12s0 2.600.4 4.200a2.500 2.500 0 0 0 1.800 1.800c1.600.4 7.800.4 7.800.4s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.200.4-4.200s0-2.600-.4-4.200zM10 15V9l5.200 3z"/></svg></a>
+      </div></div>
+    </div>
+    <div class="sf-bot"><span data-t="ft_rights"></span><span>intrafarma.com.tr</span></div>
+  </footer>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <a class="totop" id="totop" href="#top" data-tl="totop"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3M3.5 8.5 9 3l5.5 5.5"/></svg></a>
+
+  
+</div>
+
+<p class="draft-chip" id="draftChip" role="status" hidden></p>
+<script src="assets/app1.js?v=26ab113b"></script>
+<script src="assets/app2.js?v=903bce76"></script>
+<script type="importmap">
+{"imports":{"three":"./assets/vendor/three.module.js","three/addons/":"./assets/vendor/addons/"}}
+</script>
+<script type="text/x-cell-module" id="cellMod" data-src="assets/cell.js?v=9a77ce38"></script>
+</body></html>
